@@ -5,7 +5,7 @@
 
   const featured = PROJECTS.filter((p) => p.featured);
   const client = PROJECTS.filter((p) => !p.featured && p.kind === "client");
-  // Everything open source or experimental, vibeboard, Orange Inbox and Helix AI first.
+  // Everything open source or experimental, Vibeboard, Orange Inbox and Helix AI first.
   const order = ["vibeboard", "orange-inbox", "helix-ai"];
   const more = PROJECTS.filter((p) => p.kind === "open-source" || p.kind === "experiment").sort(
     (a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99),
@@ -22,7 +22,7 @@
 
 <Seo
   title="Projects · Salman"
-  description="What Salman builds: vibeboard, nine Wix apps, a terminal workspace, client work at Buildway AI and open-source experiments."
+  description="What Salman builds: Vibeboard, nine Wix apps, a terminal workspace, client work at Buildway AI and open-source experiments."
 />
 
 <!-- The page opens with its own index: the three groups and how many each holds. -->

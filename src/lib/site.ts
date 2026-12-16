@@ -6,7 +6,7 @@ export const SITE = {
   fullName: "Salman K.A.A",
   title: "Salman · Software engineer building agentic tools",
   description:
-    "Salman is a full-stack software engineer who builds agentic tools and products: MCP servers, vibeboard for coding agents, evals, and nine apps on the Wix App Market.",
+    "Salman is a full-stack software engineer who builds agentic tools and products: MCP servers, Vibeboard for coding agents, evals, and nine apps on the Wix App Market.",
   email: "admin@salman2301.com",
   role: "Full-Stack Engineer",
   company: "Buildway AI",

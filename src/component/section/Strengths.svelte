@@ -13,7 +13,7 @@
       title: "Coding agents, every day",
       text: "I run Claude Code in parallel worktrees, with project instructions, skills, hooks and subagents, and I review every diff.",
       href: `${base}/projects#vibeboard`,
-      cta: "vibeboard, built for agents",
+      cta: "Vibeboard, built for agents",
     },
     {
       title: "Evals",

@@ -70,7 +70,7 @@
       </div>
       <div>
         <dt>New open-source project</dt>
-        <dd><a class="link" href="{base}/blog/vibeboard">vibeboard</a></dd>
+        <dd><a class="link" href="{base}/blog/vibeboard">Vibeboard</a></dd>
       </div>
     </dl>
   </div>
