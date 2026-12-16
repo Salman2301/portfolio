@@ -2,7 +2,7 @@ const data = [
   {
     logo: "codewars.svg",
     title: "Codewars",
-    description: "+550 Honors",
+    description: "523 Honor",
     color: "177, 54, 30",
     link: "https://www.codewars.com/users/salman2301"
   },

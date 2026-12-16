@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="overflow-x-clip">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<!-- SEC -->
-		<meta name=”robots” content="index, follow">
-		<meta name="description" content="Salman's portfolio. Full-stack web developer focus on Saas application.">
+		<meta name="robots" content="index, follow" />
+		<meta name="author" content="Salman" />
+		<meta name="theme-color" content="#0f1216" />
+		<meta name="color-scheme" content="dark" />
 		<!-- FAVICON -->
 		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/favicon/apple-touch-icon.png">
 		<link rel="icon" href="%sveltekit.assets%/favicon/favicon.ico" />
 		<link rel="icon" type="image/png" sizes="32x32" href="%sveltekit.assets%/favicon/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="%sveltekit.assets%/favicon/favicon-16x16.png">
 		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest">
-		<!-- <base href="https://salman2301.github.io/portfolio/"> -->
+		<link rel="alternate" type="application/rss+xml" title="Salman's blog" href="%sveltekit.assets%/rss.xml">
 
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-K2CR3PES13"></script>
@@ -28,11 +29,9 @@
 			gtag('config', 'G-K2CR3PES13');
 		</script>
 
-		<title>Salman's Portfolio</title>
 		%sveltekit.head%
-
 	</head>
-	<body data-sveltekit-preload-data="hover">
+	<body class="overflow-x-clip" data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

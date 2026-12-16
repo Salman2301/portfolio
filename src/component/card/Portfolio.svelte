@@ -1,128 +1,111 @@
 <script lang="ts">
+  import { base } from "$app/paths";
   import data from "../../lib/constant/portfolio";
-  import { onMount } from 'svelte';
-
-  let cardsElement: HTMLElement;
-  let spotsColor: string = "128, 128, 128";
-  let spots: { x: number; y: number; size: number; opacity: number; speed: number; angle: number }[] = [];
-
-  onMount(() => {
-    createSpots();
-    animateSpots();
-  });
-
-  function createSpots() {
-    const numSpots = 50;
-    for (let i = 0; i < numSpots; i++) {
-      spots.push({
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        opacity: Math.random() * 0.5 + 0.3,
-        speed: Math.random() * 0.5 + 0.2,
-        angle: Math.random() * 20 + 30 // Angle between 30 and 50 degrees
-      });
-    }
-    spots = spots;
-  }
-
-  function animateSpots() {
-    setInterval(() => {
-      spots = spots.map(spot => {
-        const radians = spot.angle * (Math.PI / 180);
-        const increaseSpeed = spotsColor !== "128, 128, 128" ? 3 : 1;
-        const dx = Math.cos(radians) * spot.speed * increaseSpeed;
-        const dy = Math.sin(radians) * spot.speed * increaseSpeed;
-        
-        return {
-          ...spot,
-          x: (spot.x + dx + 100) % 100,
-          y: (spot.y + dy + 100) % 100,
-        };
-      });
-    }, 50);
-  }
+  import { splitFigures } from "$lib/format";
 </script>
 
-<div class="cards" bind:this={cardsElement} on:mouseleave={()=>{
-  spotsColor = "128, 128, 128";
-}}>
-  {#each spots as spot}
-    <div
-      class="spot"
-      style="left: {spot.x}%; top: {spot.y}%; width: {spot.size}px; height: {spot.size}px; opacity: {spot.opacity};--brand-color: {spotsColor};"
-    ></div>
-  {/each}
+<!-- Where the numbers come from: each profile and what it reads today. -->
+<ul class="readings">
   {#each data as item}
-    <div class="card" style="--brand-color-raw: {item.color}" on:mouseenter={()=>{
-      spotsColor = item.color;
-    }} on:mouseleave={()=>{
-      spotsColor = "128, 128, 128";
-    }}>
-      <img src={`/asset/portfolio/${item.logo}`} alt={item.title} class="logo" />
-      <a href="{item.link}" target="_blank" class="hover:underline">
-        <div class="title">{item.title}</div>
+    <li>
+      <a class="reading" href={item.link} target="_blank" rel="noopener">
+        <span class="reading__site">
+          <img src="{base}/asset/portfolio/{item.logo}" alt="" width="20" height="20" loading="lazy" />
+          {item.title}
+        </span>
+        <span class="reading__value">
+          {#each splitFigures(item.description) as part}{#if part.figure}<span class="reading__figure">{part.text}</span>{:else}{part.text}{/if}{/each}
+        </span>
       </a>
-      <div class="description">{item.description}</div>
-    </div>
+    </li>
   {/each}
-</div>
+</ul>
 
-<style lang="postcss">
-  .cards {
-    @apply flex flex-col md:flex-row justify-evenly items-center;
-    @apply w-full;
-    @apply gap-4;
-    @apply bg-secondary-1;
-    @apply py-4;
-    @apply relative;
-    @apply overflow-hidden;
-    transition: background-color 0.3s ease;
-    background-color: var(--hover-color);
-    background-opacity: 0;
+<style>
+  .readings {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    list-style: none;
   }
-
-  .spot {
-    position: absolute;
-    border-radius: 50%;
-    background-color: rgba(var(--brand-color), 0.8);
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-    box-shadow: 0 0 4px 1px rgba(var(--brand-color), 0.5);
+  .readings li {
+    border-left: var(--rule-hair) solid var(--color-rule);
   }
-
-  .card {
-    position: relative;
-    z-index: 2;
-    transition: transform 0.3s ease;
-    @apply border;
-    @apply px-4 pt-1 pb-2;
-    @apply rounded-md;
-    @apply flex flex-col items-center;
-    @apply shadow-sm;
-    width: 180px;
-    border-color: rgba(var(--brand-color-raw), 0.9);
-    background-color: rgba(0,0,0, 0);
+  .readings li:first-child {
+    border-left: 0;
   }
-  .card:hover {
-    background: rgba(var(--brand-color-raw), 0.1);
+  .reading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    height: 100%;
+    padding: var(--space-xl) var(--space-lg);
+    transition: background-color var(--dur-short) var(--ease-out);
   }
-  .logo {
-    @apply w-10;
-    @apply h-10;
-    @apply my-2;
+  .readings li:first-child .reading {
+    padding-left: 0;
   }
-  .title {
-    @apply text-lg;
-    @apply bg-transparent;
+  .reading:hover {
+    background: var(--color-paper-2);
   }
-  .suffix {
-    @apply text-sm;
-    color: #706464;
+  .reading:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
   }
-  .description {
-    @apply text-xs;
-    @apply font-bold;
-    @apply bg-transparent;
+  .reading__site {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .reading__site img {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    filter: grayscale(1) brightness(1.6);
+  }
+  .reading__value {
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.15;
+    color: var(--color-ink);
+  }
+  /* The figure is what the profile reports, so it is set as a reading. */
+  .reading__figure {
+    font-family: var(--font-outlier);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums slashed-zero;
+    letter-spacing: 0;
+    color: var(--color-cool);
+  }
+  @media (max-width: 60rem) {
+    .readings {
+      grid-template-columns: minmax(0, 1fr);
+      border-bottom: 0;
+    }
+    .readings li {
+      border-bottom: var(--rule-hair) solid var(--color-rule);
+      border-left: 0;
+    }
+    .reading {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: var(--space-md) 0;
+    }
+    .reading__value {
+      font-size: var(--text-lg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reading {
+      transition: none;
+    }
   }
 </style>

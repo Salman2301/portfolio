@@ -1,32 +1,57 @@
 <script lang="ts">
   import { data as social } from "$lib/constant/Social.svelte";
+  import { SITE } from "$lib/site";
 </script>
 
-<div class="social">
-  {#each Object.entries(social) as [key, { icon, name, link, color }]}
-    <div class="icon" style="--bard-color: {color}">
-      <a href="{link}" title="{name}" aria-label="share {name}">
-        <svelte:component this={icon} />
+<ul class="social">
+  {#each Object.entries(social) as [key, { icon, name, link }] (key)}
+    <li>
+      <a class="social__link" href={link} title={name}>
+        <span class="social__icon" aria-hidden="true"><svelte:component this={icon} /></span>
+        {name}
       </a>
-    </div>
+    </li>
   {/each}
-</div>
+</ul>
 
-<p class="hover:underline font-bold mt-4">
-  <a href="mailto:admin@salman2301.com">admin@salman2301.com</a>
+<p class="mail">
+  <a class="link measured" href="mailto:admin@salman2301.com">{SITE.email}</a>
 </p>
 
-<style lang="postcss">
-  
+<style>
   .social {
-    @apply flex gap-5 justify-center;
-    @apply mt-2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: var(--space-lg) 0 0;
+    padding: 0;
+    list-style: none;
   }
-  
-  .icon {
-    @apply cursor-pointer;
+  .social__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    transition: color var(--dur-short) var(--ease-out);
   }
-  .icon:hover :global(svg) {
-    color: var(--bard-color);
+  .social__link:hover {
+    color: var(--color-accent);
+  }
+  .social__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .mail {
+    margin-top: var(--space-xs);
+  }
+  .mail .measured {
+    font-size: var(--text-md);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .social__link {
+      transition: none;
+    }
   }
 </style>

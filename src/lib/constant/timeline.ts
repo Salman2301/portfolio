@@ -1,50 +1,44 @@
+// Career timeline on the home page, matching the December 2026 resume.
 const data = [
   {
     timeline: "2024-now",
-    title: "Software Engineer",
-    company: "Monto Tech",
-    companyLink: "https://montotech.com",
-    exp: `>1 year`,
-    tags: ["NextJS", "Prisma", "Trpc", "Docker", "React-Native"]
+    title: "Full-Stack Engineer",
+    company: "Buildway AI",
+    companyLink: "https://buildway.ai",
+    exp: "2+ years",
+    tags: ["Next.js", "Postgres", "React Native", "RevenueCat"],
+  },
+  {
+    timeline: "2024",
+    title: "Open Source Contributor",
+    company: "Infisical",
+    companyLink: "https://github.com/infisical/infisical",
+    exp: "3 months",
+    tags: ["React", "Knex", "FastAPI"],
   },
   {
     timeline: "2020-2023",
     title: "Senior Full-Stack Developer",
     company: "Oktria",
     companyLink: "https://oktria.com",
-    exp: "3 year",
-    tags: ["Svelte", "Strapi", "PSQL", "Python", "GCP"]
-  },
-  {
-    timeline: "2019-2020",
-    title: "Lead Developer",
-    company: "MyPharm",
-    exp: "1 year",
-    tags: ["Svelte", "Strapi", "PSQL", "AWS", "Nginx"]
-  },
-  {
-    timeline: "2019-2020",
-    title: "Wix Velo developer",
-    company: "Fiverr",
-    companyLink: "https://fiverr.com/salman2301",
-    exp: "1 year",
-    tags: ["★ 4.9/5 (31)", "Javascript", "NodeJS", "Stripe", "E-Commerce"]
+    exp: "3 years",
+    tags: ["Svelte", "GCP", "PostgreSQL", "Cypress"],
   },
   {
     timeline: "2018-now",
-    title: "Founder / Freelancer",
+    title: "Lead Developer / Freelancer",
     company: "Salman2301",
-    companyLink: "https://salman2301.com",
-    exp: "+5 year",
-    tags: ["Wix", "NodeJS", "JsDoc", "3rd-party API"]
+    companyLink: "https://www.fiverr.com/salman2301",
+    exp: "8+ years",
+    tags: ["★ 4.9/5 (31)", "Wix Velo", "Node.js", "Stripe"],
   },
   {
     timeline: "2014-2018",
     company: "TJS College",
     title: "Mechanical Engineer",
-    exp: "4 year",
-    tags: ["GCPA - 7.68", "Matrix", "Problem solving" ]
+    exp: "4 years",
+    tags: ["CGPA 7.68", "Problem solving"],
   },
-]; 
+];
 
 export default data;

@@ -1,25 +1,23 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import SampleCard from "../card/Sample.svelte";
-  import Follow from "../social/Follow.svelte";
+  import { base } from "$app/paths";
+  import { SITE } from "$lib/site";
+  import { BOOK } from "$lib/content/book";
 
-  import sample from "$lib/constant/sample";
-  import { dragscroll } from "$lib/action/dragscroll";
-
-  let nameMatrix = "";
-  let animationInterval: number;
+  let nameMatrix = "Salman";
+  let animationInterval: ReturnType<typeof setInterval>;
 
   onMount(() => {
-    animate();
+    // The scramble plays once on load, unless the visitor asked for less motion.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) animate();
+    return () => clearInterval(animationInterval);
   });
 
   function animate() {
     const targetName = "Salman";
     const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
     let currentIndex = 0;
-
     clearInterval(animationInterval);
-
     animationInterval = setInterval(() => {
       if (currentIndex < targetName.length) {
         let randomChars = "";
@@ -36,120 +34,173 @@
   }
 </script>
 
-<div class="section-hero">
-  <div class="hero-body">
-    <div class="content">
-      <div class="content-body">
-        <div class="heading">I'm
-          <!-- svelte-ignore a11y-click-events-have-key-events -->
-          <!-- svelte-ignore a11y-no-static-element-interactions -->
-          <span class="border-b border-highlight-1 name-matrix" on:click={animate}>{nameMatrix}</span>
-        </div>
-        <div class="tag">Software Engineer working at <span>Monto Tech</span></div>
-      </div>
-      <div class="content-bottom">
-        <Follow />
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__head">
+      I’m
+      <button class="name-matrix" type="button" on:click={animate} aria-label="Salman">{nameMatrix}</button>
+    </h1>
+    <div class="hero__foot">
+      <p class="lead">I build SaaS products and developer tools, and I wrote a book.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{base}/projects">See my projects</a>
+        <a class="btn" href="{base}/book">Read the book’s first pages</a>
       </div>
     </div>
-    <div class="shadow-right"></div>
-    <div class="sample">
-      <div class="mt-20">
-        <h1 class="title">My<span class="text-highlight-1 pl-1">Work</span> </h1>
+
+    <!-- The record: who, where, since when, and what is new. -->
+    <dl class="record">
+      <div>
+        <dt>Role</dt>
+        <dd>{SITE.role}</dd>
       </div>
-      <div class="cards" use:dragscroll >
-        {#each Object.entries(sample) as [key, card]}
-          <SampleCard {card}></SampleCard>
-        {/each}
+      <div>
+        <dt>At</dt>
+        <dd><a class="link" href={SITE.companyLink} rel="noopener">{SITE.company}</a></dd>
       </div>
-    </div>
+      <div>
+        <dt>Freelancing since</dt>
+        <dd class="measured cool">2018</dd>
+      </div>
+      <div>
+        <dt>New e-book</dt>
+        <dd><a class="link" href="{base}/book">{BOOK.title}</a></dd>
+      </div>
+      <div>
+        <dt>New open-source project</dt>
+        <dd><a class="link" href="{base}/blog/vibeboard">vibeboard</a></dd>
+      </div>
+    </dl>
   </div>
-</div>
+</section>
 
-<style lang="postcss">
-  .section-hero {
-    width: 100%;
-    @apply bg-primary;
-    @apply text-secondary;
-    margin-top: 60px;
+<style>
+  .hero {
+    padding-top: var(--space-3xl);
   }
-  .title {
-    @apply text-3xl;
-    @apply mb-8 mt-4;
-    @apply text-center;
-    font-weight: 500;
-  }  
+  /* The measure the name is sized against. */
+  .hero > .container {
+    container-type: inline-size;
+  }
+  /* The name is the page: one line across the whole measure, one weight, one colour.
+     The line is 4.58em wide at this tracking, so the size is the measure over 4.58;
+     the token is the size for a browser without container units. */
+  .hero__head {
+    max-width: none;
+    /* The capital I's own side space, taken back so its stem stands on the margin. */
+    margin-left: -0.062em;
+    font-size: var(--text-marquee);
+    font-size: calc(100cqi / 4.58);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
   .name-matrix {
-    letter-spacing: 2px;
-    font-family: monospace;
-    transition: all 0.1s ease-in-out;
-    min-width: 400px;
+    /* The settled name's box: the scramble plays inside it and never moves the line. */
+    display: inline-block;
+    width: 3.115em;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .name-matrix:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: var(--space-2xs);
+  }
+  .hero__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-lg) var(--gap-columns);
+    margin-top: var(--space-xl);
+  }
+  .hero__foot .lead {
+    max-width: 34ch;
+    text-wrap: balance;
   }
 
-  .hero-body {
-    @apply flex flex-col md:flex-row;
+  /* The thick rule is the seam between the name and the work. */
+  .record {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: var(--space-2xl) 0 0;
+    border-top: var(--rule-thick) solid var(--color-ink);
+  }
+  .record > div {
+    padding: var(--space-md) var(--space-md) 0 var(--space-lg);
+    border-left: var(--rule-hair) solid var(--color-rule);
+  }
+  .record > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .record dt {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .record dd {
+    margin: var(--space-2xs) 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .record dd.measured {
+    font-size: var(--text-lg);
   }
 
-  .hero-body > .content {
-    height: 300px;
-    @apply w-full;
-    min-width: 360px;
-    @apply ml-0 lg:ml-10 mt-44;
-    @apply flex flex-col justify-between items-center;
-  }
-  .content-bottom {
-    @apply flex flex-col items-center justify-center;
-    @apply md:w-[40vw] w-full;
-  }
-  .content-body > .heading {
-    @apply text-5xl md:text-5xl;
-    @apply mb-8;
-    @apply w-full;
-    @apply text-center;
-    @apply w-full;
-  }
-  
-  .content-body > .tag {
-    @apply text-center;
-    @apply w-full;
-    @apply text-sm md:text-2xl;
-    font-weight: 800;
+  /* A narrow laptop: three across, then two across the same width, so no value
+     breaks its line and no cell is left empty. */
+  @media (min-width: 60.0625rem) and (max-width: 79.9375rem) {
+    .record {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .record > div {
+      grid-column: span 2;
+      padding-bottom: var(--space-md);
+    }
+    .record > div:nth-child(n + 4) {
+      grid-column: span 3;
+      padding-bottom: 0;
+      border-top: var(--rule-hair) solid var(--color-rule);
+    }
+    .record > div:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
   }
 
-  .content-body > .tag > span {
-    @apply text-highlight;
-  }
-
-  .shadow-right {
-    width: 2px;
-    height: 550px;
-    @apply mx-4 mt-10;
-    background: linear-gradient(to bottom, rgba(55,55,55,0), rgba(55,55,55,0.5), rgba(55,55,55,0));
-    @apply hidden lg:block;
-    box-shadow: 0 0 10px rgba(55,55,55,0.3);
-  }
-
-  .divider {
-    width: 2px;
-    height: 550px;
-    @apply mx-4 mt-10;
-    background-color: rgba(55,55,55);
-    @apply hidden lg:block;
-  }
-
-  .sample {
-    @apply h-full;
-    @apply flex flex-col;
-    @apply md:w-[60vw] w-full;
-  }
-  .cards {
-    @apply flex gap-4;
-    @apply w-full;
-    @apply pb-4 px-4;
-    @apply overflow-x-scroll;
-  }
-
-  .item > :global(svg) {
-    color: white;
-    fill: white;
+  @media (max-width: 60rem) {
+    .hero {
+      padding-top: var(--space-2xl);
+    }
+    .record {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .record > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-hair) solid var(--color-rule);
+      border-left: 0;
+    }
+    .record dd {
+      margin: 0;
+      font-size: var(--text-md);
+      text-align: right;
+    }
+    .record dd.measured {
+      font-size: var(--text-md);
+    }
   }
 </style>

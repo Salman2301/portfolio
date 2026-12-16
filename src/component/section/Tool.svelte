@@ -1,180 +1,86 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import data from "$lib/constant/tool";
-  import type { ToolType } from "$lib/constant/tool";
-  import { Code, Palette, Server } from 'lucide-svelte';
-  import { fade, fly } from 'svelte/transition';
+  import { SKILL_GROUPS } from "$lib/constant/tool";
 
-  let toolType: Record<ToolType, { heading: string, icon: any }> = {
-    design: { heading: "Design", icon: Palette },
-    backend: { heading: "Backend", icon: Server },
-    platform: { heading: "Platform", icon: Code },
-    tool: { heading: "Tool", icon: Code }
-  }
-
-  const sortedType: ToolType[] = ["tool", "design", "backend", "platform"]
-
-  let sectionTool: HTMLElement;
-
-  onMount(() => {
-    const particleCount = 50;
-    const particles: HTMLElement[] = [];
-
-    const createParticle = () => {
-      const particle = document.createElement('div');
-      particle.className = 'particle-tool';
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
-      particle.style.animationDuration = `${Math.random() * 3 + 2}s`;
-      return particle;
-    };
-
-    for (let i = 0; i < particleCount; i++) {
-      const particle = createParticle();
-      particles.push(particle);
-      sectionTool.appendChild(particle);
-    }
-
-    const animateParticles = () => {
-      particles.forEach(particle => {
-        const x = parseFloat(particle.style.left);
-        const y = parseFloat(particle.style.top);
-        
-        let newX = x + (Math.random() - 0.5) * 2;
-        let newY = y + (Math.random() - 0.5) * 2;
-
-        newX = Math.max(0, Math.min(100, newX));
-        newY = Math.max(0, Math.min(100, newY));
-
-        particle.style.left = `${newX}%`;
-        particle.style.top = `${newY}%`;
-      });
-
-      requestAnimationFrame(animateParticles);
-    };
-
-    animateParticles();
-  });
+  /** The section's heading; the resume page passes its own. */
+  export let heading = "Tools I have used and enjoy working with.";
+  export let headingId = "skills-title";
+  export let level: 2 | 3 = 2;
 </script>
 
-<div class="section-tool" bind:this={sectionTool}>
-  <h1 class="title">
-    <span class="text-highlight-1 pr-1">Tools</span> I have used and enjoy working with.
-  </h1>
-  <div class="cards">
-    {#each sortedType as key}
-      {@const {heading, icon: Icon} = toolType[key]}
-      <div class="card" in:fly="{{ y: 50, duration: 500, delay: 200 * sortedType.indexOf(key) }}" out:fade>
-        <div class="heading">
-          <svelte:component this={Icon} size={24} class="mr-2" />
-          {heading}
-        </div>
-        <div class="tags">
-          {#each data[key as ToolType] as tag}
-            <div class="tag">
-              <div
-                class="icon-tag-tool"
-                class:highlight={tag.highlight}
-              ></div>
-              <div
-                class="label"
-                class:highlight={tag.highlight}
-              >{tag.name}</div>
-            </div>
-          {/each}
-        </div>
+<!-- Skills as a table: the kind of work on the left, the tools on the right.
+     The ones reached for first are set in full ink. -->
+<div class="skills">
+  <div class="head">
+    {#if level === 2}
+      <h2 id={headingId}>{heading}</h2>
+    {:else}
+      <h3 id={headingId}>{heading}</h3>
+    {/if}
+  </div>
+  <dl class="rows">
+    {#each SKILL_GROUPS as group (group.id)}
+      <div class="skills__row">
+        <dt>{group.label}</dt>
+        <dd>
+          <ul>
+            {#each group.items as item (item.name)}
+              <li class:is-core={item.core}>{item.name}</li>
+            {/each}
+          </ul>
+        </dd>
       </div>
     {/each}
-  </div>
+  </dl>
 </div>
 
-<style lang="postcss">
-  .section-tool {
-    @apply py-40 px-20;
-    @apply bg-primary;
-    position: relative;
-    overflow: hidden;
+<style>
+  .skills dl {
+    margin: 0;
   }
-
-  :global(.particle-tool) {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    transition: all 0.5s ease;
+  .skills__row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xs);
+    align-items: baseline;
+    padding-block: var(--space-lg);
   }
-
-  .cards {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8;
-    @apply bg-primary;
-    justify-items: center;
-    align-items: stretch;
-    position: relative;
-    z-index: 1;
-    @apply bg-transparent;
+  dt {
+    grid-column: 1 / span 4;
+    font-size: var(--text-title);
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.2;
+    color: var(--color-ink);
   }
-  .card {
-    @apply border border-highlight;
-    @apply bg-primary bg-opacity-80 backdrop-blur-sm;
-    height: 100%;
-    width: 240px;
-    max-width: 250px;
-    @apply rounded-lg;
-    @apply p-4;
-    @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
-    @apply transform hover:-translate-y-1 transition-transform duration-300;
-    @apply bg-transparent;
+  dd {
+    grid-column: 5 / -1;
+    margin: 0;
   }
-  .title {
-    @apply text-4xl;
-    @apply mb-12 mt-4;
-    @apply text-center;
-    font-weight: 600;
-    @apply text-white;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    position: relative;
-    z-index: 1;
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .heading {
-    @apply text-center;
-    @apply text-xl font-bold;
-    @apply mb-6 mt-2;
-    @apply flex items-center justify-center;
-    /* @apply text-highlight-1; */
+  li {
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    color: var(--color-muted);
   }
-  .tags {
-    @apply flex flex-wrap items-start gap-3 flex-col;
-    @apply justify-start;
-    padding-left: 20px;
-    @apply bg-transparent;
+  li.is-core {
+    font-weight: 500;
+    color: var(--color-ink);
   }
-  .tag {
-    @apply flex gap-3 items-center;
-    @apply cursor-pointer;
-    @apply transition-all duration-200;
-    @apply bg-transparent;
-  }
-  .tag:hover > .icon-tag-tool:not(.highlight) {
-    @apply bg-white;
-  }
-  .icon-tag-tool {
-    @apply rounded-full;
-    @apply bg-secondary;
-    width: 10px;
-    height: 10px;
-    @apply transition-all duration-200;
-  }
-  .icon-tag-tool.highlight {
-    @apply bg-highlight-1;
-    width: 12px;
-    height: 12px;
-  }
-  .label {
-    @apply transition-all duration-200;
-  }
-  .label.highlight {
-    @apply font-semibold;
-    @apply text-highlight-1;
+  @media (max-width: 60rem) {
+    dt,
+    dd {
+      grid-column: 1 / -1;
+    }
+    ul {
+      column-gap: var(--space-md);
+    }
   }
 </style>

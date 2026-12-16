@@ -1,28 +1,39 @@
 name: Deploy to GitHub Pages
 
-on: [push]
+# Pull requests and feature branches only run the checks. Only main deploys to salman2301.com.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   build_site:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
-          cache: npm
+          node-version: 20
+          cache: yarn
 
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --frozen-lockfile
 
-      - name: build
-        run: |
-          yarn build
+      - name: Test
+        run: yarn run test
+
+      - name: Type check
+        run: yarn run check
+
+      - name: Build
+        run: yarn build
 
       - name: Upload Artifacts
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
           # this should match the `pages` option in your adapter-static options
@@ -30,6 +41,7 @@ jobs:
 
   deploy:
     needs: build_site
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:

@@ -1,191 +1,96 @@
 <script lang="ts">
   import data from "$lib/constant/timeline";
   import Tags from "../tag/Tags.svelte";
-  import { fade, fly } from 'svelte/transition';
-  import { onMount } from 'svelte';
-
-  let mounted = false;
-
-  onMount(() => {
-    mounted = true;
-  });
 </script>
 
+<!-- The career as a trail: every entry on one spine, its time in the cool
+     colour, what it was in ink. -->
 <div class="section-timeline">
-  <h1 class="heading" in:fade={{ delay: 200, duration: 800 }}>
-    My <span class="text-highlight-1 pr-1">Timeline</span> till now
-  </h1>
-  <div class="timeline-container">
-    <div class="line" in:fly={{ y: 200, duration: 1000 }}></div>
-    {#each data as { timeline, exp, title, company, companyLink, tags }, index}
-      {#if mounted}
-        <div class="timeline-card" in:fly={{ y: 50, duration: 500, delay: index * 150 }}>
-          <div class="item">
-            <div class="item-line left"></div>
-            <div class="item-content" in:fade={{ duration: 300, delay: index * 150 + 300 }}>  
-              <div class="title-exp">
-                <span class="title">{title}</span>
-                <span class="exp">{exp}</span>
-              </div>
-              <div class="timeline-company">
-                <span class="timeline">{timeline}</span>
-                {#if companyLink}
-                  <a href="{companyLink}" target="_blank" class="company-link">
-                    <span class="company underline">{company}</span>
-                  </a>
-                {:else}
-                  <span class="company">{company}</span>
-                {/if}
-              </div>
-              <Tags {tags} />
-            </div>
-            <div class="item-line right"></div>
-          </div>
-          <div class="item-connect-mobile"></div>
+  <h2 class="trail__head" id="timeline-title">My Timeline till now</h2>
+  <ol class="trail">
+    {#each data as { timeline, exp, title, company, companyLink, tags }}
+      <li class="entry">
+        <p class="entry__when measured cool">{timeline}</p>
+        <div class="entry__what">
+          <h3>{title}</h3>
+          <p class="entry__where">
+            {#if companyLink}
+              <a href={companyLink} target="_blank" rel="noopener" class="link">{company}</a>
+            {:else}
+              <span>{company}</span>
+            {/if}
+            <span class="measured muted">{exp}</span>
+          </p>
         </div>
-      {/if}
+        <div class="entry__tags">
+          <Tags {tags} />
+        </div>
+      </li>
     {/each}
-  </div>
+  </ol>
 </div>
 
-<style lang="postcss">
-  .heading {
-    @apply text-3xl;
-    @apply mb-8 mt-4;
-    @apply text-center;
-    font-weight: 500;
-  }
+<style>
   .section-timeline {
-    @apply bg-primary;
-    @apply px-10 py-10;
-    @apply gap-4;
-    min-height: 700px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    align-items: start;
   }
-  .timeline-container {
-    @apply flex flex-col items-center;
-    @apply relative;
+  .trail__head {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-xl));
   }
-  .line {
-    @apply border-none border-spacing-2;
-    border-right: 1px dashed white;
-    @apply h-full;
-    @apply w-1;
-    @apply absolute;
-    @apply bg-transparent;
-    @apply invisible;
-    z-index: 100;
+  .trail {
+    grid-column: 5 / -1;
+    margin: 0;
+    padding: 0;
+    border-left: var(--rule-hair) solid var(--color-rule-2);
+    list-style: none;
   }
-  .item {
-    @apply w-full;
-    @apply flex items-center justify-center;
-    padding-left: 330px;
-    @apply bg-transparent;
+  .entry {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xs);
+    align-items: baseline;
+    padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
   }
-  .item-line {
-    @apply w-10;
-    height: 2px;
-    @apply bg-secondary;
-    transition: width 0.3s ease-in-out;
+  .entry:first-child {
+    padding-top: 0;
   }
-  .item-connect-mobile {
-    width: 1px;
-    height: 40px;
-    @apply bg-secondary;
-    left: 50%;
+  .entry__when {
+    grid-column: 1 / span 2;
   }
-  .timeline-card {
-    @apply flex flex-col items-center;
+  .entry__what {
+    grid-column: 3 / span 3;
   }
-  .timeline-card:last-child .item-connect-mobile {
-    @apply hidden;
+  .entry__where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-md);
+    margin-top: var(--space-xs);
+    color: var(--color-ink-2);
   }
-  .item-line.left {
-    @apply bg-transparent;
+  .entry__tags {
+    grid-column: 6 / -1;
   }
-  .item-line.right {
-    @apply bg-transparent;
-  }
-  .item-content {
-    width: 320px;
-    border-radius: 10px;
-    @apply border rounded-md;
-    @apply px-2 pt-4;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-  }
-  .item-content:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-  }
-  
-  .item:nth-child(n) {
-    padding-right: 0px;
-    padding-left: 0px;
-  }
-  
-  @media screen(lg) {
-    .item-connect-mobile {
-      @apply invisible;
+  @media (max-width: 60rem) {
+    .trail__head,
+    .trail {
+      grid-column: 1 / -1;
     }
-    .line {
-      @apply visible;
+    .trail__head {
+      position: static;
     }
-    .item-line.left {
-      @apply bg-secondary;
+    .entry__when,
+    .entry__what,
+    .entry__tags {
+      grid-column: 1 / -1;
     }
-    .timeline-card:nth-child(n) {
-      padding-right: 0px;
-      padding-left: 402px;
-    }
-    .timeline-card:nth-child(2n) {
-      padding-right: 399px;
-      padding-left: 0px;
-    }
-    .timeline-card:nth-child(2n) > .item > .item-line.right {
-      @apply bg-secondary;
-    }
-    .timeline-card:nth-child(2n) > .item > .item-line.left {
-      @apply bg-transparent;
-    }
-    .timeline-card:nth-child(2n) > .item > .item-content > .title-exp {
-      @apply flex-row-reverse;
-    }
-    .timeline-card:nth-child(2n) > .item > .item-content > .timeline-company {
-      @apply flex-row;
-    }
-    .timeline-card:nth-child(2n+1) > .item > .item-content > .timeline-company {
-      @apply flex-row-reverse;
-    }
-    .timeline-card:nth-child(2n) > .item > .item-content > .timeline {
-      text-align: left;
-    }
-  }
-  .title-exp {
-    @apply flex justify-between;
-  }
-  .title {
-    @apply font-bold;
-    @apply text-lg;
-  }
-
-  .timeline-company {
-    @apply flex justify-between flex-row-reverse;
-  }
-  .timeline {
-    @apply text-xs;
-    text-align: right;
-  }
-  .company {
-    @apply text-xs;
-    @apply text-highlight;
-  }
-  .company-link {
-    transition: transform 0.3s ease-in-out;
-    display: inline-block;
-  }
-  .company-link:hover {
-    transform: translateY(-2px);
-  }
-  a .company {
-    @apply hover:text-highlight-1;
   }
 </style>
