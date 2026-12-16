@@ -3,6 +3,7 @@
   import Seo from "../component/global/Seo.svelte";
   import Hero from "../component/section/Hero.svelte";
   import Tool from "../component/section/Tool.svelte";
+  import Strengths from "../component/section/Strengths.svelte";
   import Timeline from "../component/section/Timeline.svelte";
   import Portfolio from "../component/card/Portfolio.svelte";
   import ProjectCard from "../component/card/ProjectCard.svelte";
@@ -28,6 +29,10 @@
 
 <Hero />
 
+<section class="section container" id="strengths" aria-labelledby="strengths-title">
+  <Strengths />
+</section>
+
 <!-- The work: the newest project across the full measure, the rest beside each other. -->
 <section class="section container" aria-labelledby="projects-title">
   <div class="head">
@@ -46,45 +51,6 @@
 
 <section class="section container" id="tool" aria-labelledby="skills-title">
   <Tool />
-</section>
-
-<!-- The book: its cover, its question and its price as a reading. -->
-<section class="section container" aria-labelledby="book-title">
-  <div class="panels offer">
-    <figure class="offer__cover">
-      <img
-        src="{base}{BOOK.coverSmall}"
-        srcset={coverSet}
-        sizes="(max-width: 60rem) 60vw, 300px"
-        alt="Cover of {BOOK.title}"
-        width="400"
-        height="640"
-        loading="lazy"
-      />
-    </figure>
-    <div class="offer__body">
-      <h2 id="book-title">Do you end up where you started… again?</h2>
-      <p class="offer__blurb">{BOOK.blurb}</p>
-      <dl class="offer__facts">
-        <div>
-          <dt>E-book</dt>
-          <dd>{BOOK.title}</dd>
-        </div>
-        <div>
-          <dt>Price</dt>
-          <dd class="measured cool">{BOOK.price}</dd>
-        </div>
-        <div>
-          <dt>Length</dt>
-          <dd><span class="measured cool">{BOOK.pages}</span> pages</dd>
-        </div>
-      </dl>
-      <div class="actions">
-        <a class="btn btn--primary" href={BOOK.buyUrl} rel="noopener">Buy {BOOK.price} on Gumroad</a>
-        <a class="btn" href="{base}/book#sneak-peek">Read the sneak peek</a>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="section container" id="timeline" aria-labelledby="timeline-title">
@@ -118,12 +84,51 @@
   </section>
 {/if}
 
+<!-- The book, low on the page: a side project, not the pitch. -->
+<section class="section container" aria-labelledby="book-title">
+  <div class="panels offer">
+    <figure class="offer__cover">
+      <img
+        src="{base}{BOOK.coverSmall}"
+        srcset={coverSet}
+        sizes="(max-width: 60rem) 40vw, 160px"
+        alt="Cover of {BOOK.title}"
+        width="400"
+        height="640"
+        loading="lazy"
+      />
+    </figure>
+    <div class="offer__body">
+      <h2 id="book-title">I also wrote a short e-book</h2>
+      <p class="offer__blurb">{BOOK.blurb}</p>
+      <dl class="offer__facts">
+        <div>
+          <dt>E-book</dt>
+          <dd>{BOOK.title}</dd>
+        </div>
+        <div>
+          <dt>Price</dt>
+          <dd class="measured cool">{BOOK.price}</dd>
+        </div>
+        <div>
+          <dt>Length</dt>
+          <dd><span class="measured cool">{BOOK.pages}</span> pages</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="btn" href="{base}/book#sneak-peek">Read the sneak peek</a>
+        <a class="btn" href={BOOK.buyUrl} rel="noopener">Buy {BOOK.price} on Gumroad</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- The close: the one thing a hiring visitor came for. -->
 <section class="section container" aria-labelledby="resume-title">
   <div class="close">
     <h2 id="resume-title">Hiring, or just curious?</h2>
     <div class="close__side">
-      <p class="lead">Open to contract work or a full-time role. My resume has the details: what I worked on, where, and with what.</p>
+      <p class="lead">I’m looking for a senior software engineer role on a team building agentic tools, full-time or contract. My resume has the details.</p>
       <div class="actions">
         <a class="btn btn--primary" href="{base}/resume">View resume</a>
         <a class="btn" href="mailto:admin@salman2301.com">Email me</a>
@@ -140,19 +145,20 @@
     grid-column: 1 / -1;
   }
 
+  /* The book sits low and small: a side project, not the pitch. */
   .offer {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   }
   .offer__cover {
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0;
-    padding: var(--space-2xl) var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
     background: var(--color-paper-3);
   }
   .offer__cover img {
-    width: min(100%, 300px);
+    width: min(100%, 160px);
     border-radius: var(--radius-chip);
     outline: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
     outline-offset: -1px;
@@ -161,15 +167,16 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--space-lg);
-    padding: var(--space-2xl);
+    gap: var(--space-md);
+    padding: var(--space-xl);
   }
   .offer__body h2 {
-    max-width: 16ch;
+    max-width: none;
+    font-size: var(--text-xl);
   }
   .offer__blurb {
-    max-width: 58ch;
-    font-size: var(--text-lead);
+    max-width: 64ch;
+    font-size: var(--text-md);
     line-height: 1.5;
     color: var(--color-ink-2);
   }
@@ -235,7 +242,7 @@
       padding: var(--space-xl) var(--space-lg);
     }
     .offer__cover img {
-      width: min(60%, 240px);
+      width: min(40%, 140px);
     }
     .offer__body {
       padding: var(--space-lg);
