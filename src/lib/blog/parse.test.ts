@@ -35,6 +35,25 @@ describe("toPost", () => {
     expect(post.tags).toEqual([]);
   });
 
+  it("reads the picture's size and what it shows", () => {
+    const post = toPost(
+      "/src/posts/p.md",
+      `---\ntitle: T\ndescription: D\ndate: 2026-01-02\nimage: /a.jpg\nimageSize: [1600, 1000]\nimageAlt: "A board: two flows"\n---\n`,
+    );
+    expect(post.imageSize).toEqual([1600, 1000]);
+    expect(post.imageAlt).toBe("A board: two flows");
+  });
+
+  it("drops a picture size that is not two positive numbers", () => {
+    const sized = (value: string) =>
+      toPost("/src/posts/p.md", `---\ntitle: T\ndescription: D\ndate: 2026-01-02\nimageSize: ${value}\n---\n`).imageSize;
+    expect(sized("[1600]")).toBeUndefined();
+    expect(sized("[wide, tall]")).toBeUndefined();
+    expect(sized("[0, 1000]")).toBeUndefined();
+    expect(sized("1600x1000")).toBeUndefined();
+    expect(toPost("/src/posts/p.md", ok).imageSize).toBeUndefined();
+  });
+
   it("rejects a post without a title or with a bad date", () => {
     expect(() => toPost("/x.md", `---\ndescription: D\ndate: 2026-01-02\n---\n`)).toThrow(/title/);
     expect(() => toPost("/x.md", `---\ntitle: T\ndescription: D\ndate: 2 Jan 2026\n---\n`)).toThrow(/YYYY-MM-DD/);

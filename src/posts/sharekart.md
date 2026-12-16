@@ -3,7 +3,9 @@ title: "Sharekart: e-commerce meets social media"
 description: "My entry for the DEV Wix Studio Challenge: buyers post what they bought, and others add the whole cart in one click. How the newsfeed ranking, follows, reviews and wishlists work."
 date: 2024-07-12
 tags: [wix, javascript, devchallenge]
-image: https://dev-to-uploads.s3.amazonaws.com/uploads/articles/9ur8dfm1df3jxtxr0vks.png
+image: /asset/blog/sharekart.jpg
+imageSize: [2000, 1250]
+imageAlt: "The Sharekart home feed: buyers' posts listing what they bought, with comments beside them"
 canonical: https://dev.to/salman2301/sharekart-4i48
 originalSource: DEV Community
 ---

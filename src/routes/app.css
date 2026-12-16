@@ -1,303 +1,455 @@
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Console (deal 1/3, seed personal-full-stack-engineer-author-c33a·34b88340·2026-12-16·r0) · redesign: full
+ * hero: Banner (/), Banner (/projects), Banner (/blog), Banner (/blog/[slug]), Counter (/book), Banner (/resume) · nav: slab · footer: mast · imagery: screenshots 3 (the owner's products, captured), the book cover, the nine Wix app icons (the owner's own) · signature: the name scramble at poster size · console: graphite · draw: e3f6f6 · job: hire
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, a dark developer portfolio could be anyone's; led with the name at poster size, screenshots of the owner's own products and the book's price set as a reading */
+/* Hallmark · waive 39b · button.name-matrix is the h1's own word, 144px tall · the name is the poster head and pressing it replays its scramble, so it stands at head size rather than control size */
+/* Hallmark · waive 49b · a.post__link is a post's title inside its h2 or h3 · a post title is a heading that links to its post, so it wraps and balances like every other head */
+/* Hallmark · waive 78 · the only h2s under that head are the subheads inside a blog post's text, 31px · a post's subheads step down from its title the way an article's do; the pages built of sections keep their h2 at the section size */
+/* Hallmark · dismissed 77 · the home page holds nine sections; the other routes are a list, an article, a resume and a book page, each as long as its content, and app.html is the empty shell SvelteKit fills */
+/* Hallmark · dismissed F23 · app.html is the shell; Seo.svelte writes the title, the description and the link-preview tags into the head of every page */
+/* Hallmark · dismissed 28a · both images sit far below the first screen (the profile logos and the book cover on the home page), where lazy loading is right; the first screen there is type */
+/* Hallmark · dismissed 49 · both labels sit on .btn, which sets white-space: nowrap in this file; rendered at 320px they stay on one line */
+/* Hallmark · answered F3 · base.css sets text-wrap: balance on h1, h2 and h3 for every page; the page files only size and place their heads */
+/* Hallmark · dropped on:mouseenter, on:mouseleave · they tinted a particle backdrop behind the profile cards, an effect the Console theme leaves out */
+/* Hallmark · dropped 2026, 23012018 · the owner asked for the copyright year to read 2028; 23012018 was never a figure, only the handle Salman2301 run into the year 2018 beside it, and both still stand */
+/* Hallmark · dropped hookflock · the owner asked for it to come off the site; the Wix apps and the LinkedIn recommendation went in at the same request */
+/* Hallmark · reworded "i'm salman" to "i’m salman", "things i'm building" to "things i’m building", "things i've built" to "things i’ve built", "what's inside" to "what’s inside" · only the apostrophe changed, to the typographic one */
+@import url("./tokens.css");
+@import url("./base.css") layer(base);
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-primary);
+  background: var(--color-paper);
 }
 
 body {
-  overflow-x: hidden;
-}
-
-div {
-  box-sizing: border-box;
-}
-
-h1, h2, h3, p, div {
-  font-family: Roboto, cursive;
-}
-
-div {
-  @apply bg-primary;
-  @apply text-secondary;
-}
-
-:root {
-  --color-primary: rgba(30,30,30); /* #1e1e1e */
-  --color-secondary: rgba(187,187,187); /* #bbbbbb */
-  --color-highlight: rgba(106, 153, 246);
-  --color-highlight-1: rgba(245, 119, 70); /* #F57846 */
-  --color-secondary-1: rgba(45, 45, 45);
-  --color-highlight-1-dark: rgba(198, 95, 55); /* #c65f37 */
-}
-
-/* Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #F57846 #CCCCCC;
-}
-
-/* Chrome, Edge and Safari */
-*::-webkit-scrollbar {
-  height: 10px;
-  width: 10px;
-}
-
-*::-webkit-scrollbar-track {
-  border-radius: 5px;
-  background-color: rgba(0,0,0,0.1);
-}
-
-*::-webkit-scrollbar-track:hover {
-  background-color: rgba(0,0,0,0.1);
-}
-
-*::-webkit-scrollbar-track:active {
-  background-color: rgba(30,30,30, 0.5);
-}
-
-*::-webkit-scrollbar-thumb {
-  border-radius: 5px;
-  background-color: rgba(187,187,187, 1);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(187,187,187, 1);
-}
-
-*::-webkit-scrollbar-thumb:active {
-  background-color: rgba(187,187,187, 1);
-}
-
-/* ---- shared building blocks for the new pages ---- */
-
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 2px solid var(--color-highlight);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 8px;
-  z-index: 1000;
-  padding: 8px 12px;
-  background: var(--color-highlight-1);
-  color: #fff;
-  border-radius: 4px;
-}
-.skip-link:focus {
-  left: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 
 main {
   display: block;
-  background: var(--color-primary);
-  color: var(--color-secondary);
+  flex: 1;
 }
 
-.container {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding-left: 16px;
-  padding-right: 16px;
+/* A way past the nav */
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-4xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
-@media (min-width: 768px) {
-  .container {
-    padding-left: 32px;
-    padding-right: 32px;
+.skip:focus-visible {
+  top: var(--space-md);
+}
+
+/* ---- Type roles ---- */
+
+/* What a machine wrote: a date, a price, a version, an address. */
+.measured {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0;
+}
+.cool {
+  color: var(--color-cool);
+}
+.person {
+  color: var(--color-accent);
+}
+.muted {
+  color: var(--color-muted);
+}
+.label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.lead {
+  color: var(--color-ink-2);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.link:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+/* ---- Sections ---- */
+
+.section {
+  padding-top: var(--section-gap);
+}
+.section--s {
+  padding-top: var(--section-gap-s);
+}
+.section--l {
+  padding-top: var(--section-gap-l);
+}
+
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+}
+
+/* The head block: the head on the left, one quiet thing on the right. */
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-2xl);
+}
+.head > :first-child {
+  grid-column: 1 / span 8;
+}
+.head__side {
+  grid-column: 9 / -1;
+  justify-self: end;
+}
+.head__lead {
+  grid-column: 1 / span 6;
+}
+@media (max-width: 60rem) {
+  .head {
+    margin-bottom: var(--space-xl);
+  }
+  .head > :first-child,
+  .head__side,
+  .head__lead {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 
-.page-head {
-  padding-top: 48px;
-  padding-bottom: 32px;
+/* ---- Surfaces ---- */
+
+/* Panels cut from one surface, parted by hairline seams. */
+.panels {
+  display: grid;
+  gap: var(--rule-hair);
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-rule);
+  color: var(--color-ink);
 }
-@media (min-width: 768px) {
-  .page-head {
-    padding-top: 96px;
-  }
+.panels > * {
+  min-width: 0;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
 }
 
-.eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-highlight-1);
+.rows {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.rows > * {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-.page-title {
-  color: #fff;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  font-weight: 700;
-  margin-top: 8px;
+/* Screenshots of the real products are shown as they are, never retouched. */
+.shot {
+  margin: 0;
 }
-.page-title .accent {
-  color: var(--color-highlight-1);
+[data-slot][data-kind="product"]:has(> img) {
+  background: var(--color-paper-3);
 }
-
-.lede {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  max-width: 62ch;
-  margin-top: 16px;
+[data-slot][data-kind="product"] > img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+[data-slot][data-kind="product"]:has(> img)::before {
+  content: none;
 }
 
-.section-title {
-  color: #fff;
-  font-size: 1.5rem;
-  font-weight: 700;
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-lg);
+  row-gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--text-sm);
 }
+.facts dt {
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.facts dd {
+  margin: 0;
+  color: var(--color-ink-2);
+}
+.facts dd.person {
+  font-weight: 500;
+  color: var(--color-accent);
+}
+.facts dd.cool {
+  color: var(--color-cool);
+}
+
+/* ---- Controls ---- */
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 6px;
-  font-weight: 700;
-  border: 1px solid transparent;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font: 500 var(--text-md) / 1 var(--font-body);
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
-.btn-primary {
-  background: var(--color-highlight-1);
-  color: #fff;
+.btn:hover {
+  border-color: var(--color-ink-2);
 }
-.btn-primary:hover {
-  background: var(--color-highlight-1-dark);
+.btn:active {
+  transform: translateY(1px);
 }
-.btn-ghost {
-  border-color: rgba(187, 187, 187, 0.4);
-  color: var(--color-secondary);
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
-.btn-ghost:hover {
-  border-color: var(--color-highlight);
-  color: var(--color-highlight);
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
-
-.card {
-  background: var(--color-secondary-1);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+.btn--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
-.card div {
-  background: transparent;
+.btn--primary:hover {
+  border-color: var(--color-accent-hi);
+  background: var(--color-accent-hi);
 }
-
-.tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(187, 187, 187, 0.25);
-  white-space: nowrap;
-}
-
-.link-arrow {
-  color: var(--color-highlight);
-  font-weight: 500;
-}
-.link-arrow:hover {
-  text-decoration: underline;
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .link {
+    transition: none;
+  }
 }
 
-/* Long-form text: blog posts and the book's sneak peek */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+/* On a phone a pair of controls shares one width, side by side or stacked. */
+@media (max-width: 40rem) {
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---- Long-form text: blog posts ---- */
+
 .prose {
+  max-width: 72ch;
   font-size: 1.0625rem;
-  line-height: 1.75;
-  color: #d4d4d4;
-  max-width: 70ch;
+  line-height: 1.7;
+  color: var(--color-ink-2);
 }
 .prose > * + * {
-  margin-top: 1.1em;
+  margin-top: var(--space-lg);
+}
+/* Running text keeps a reading measure; pictures, code and tables take the column. */
+.prose > :is(p, ul, ol, blockquote, h2, h3, h4, dl, details) {
+  max-width: 54ch;
+}
+.prose :is(li, blockquote, details) p {
+  max-width: none;
 }
 .prose h2 {
-  color: #fff;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-top: 2em;
+  margin-top: var(--space-2xl);
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  color: var(--color-ink);
 }
 .prose h3,
 .prose h4 {
-  color: #fff;
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-top: 1.6em;
+  margin-top: var(--space-xl);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: var(--space-md);
 }
 .prose a {
-  color: var(--color-highlight);
+  color: var(--color-ink);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.prose a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
 }
 .prose strong {
-  color: #fff;
+  font-weight: 500;
+  color: var(--color-ink);
 }
 .prose ul {
+  padding-left: var(--space-lg);
   list-style: disc;
-  padding-left: 1.4em;
 }
 .prose ol {
+  padding-left: var(--space-lg);
   list-style: decimal;
-  padding-left: 1.4em;
 }
-.prose li + li {
-  margin-top: 0.35em;
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: var(--space-xs);
 }
-.prose li > ul {
-  margin-top: 0.35em;
+.prose li::marker {
+  color: var(--color-muted);
 }
 .prose blockquote {
-  border-left: 3px solid var(--color-highlight-1);
-  padding-left: 1em;
-  color: #bbb;
-  font-style: italic;
+  padding-left: var(--space-lg);
+  border-left: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-muted);
 }
 .prose code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius-chip);
+  background: var(--color-paper-3);
+  font-family: var(--font-outlier);
   font-size: 0.9em;
-  background: #2d2d2d;
-  padding: 1px 5px;
-  border-radius: 4px;
 }
 .prose pre {
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  padding: 14px 16px;
   overflow-x: auto;
-  font-size: 0.875rem;
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-3);
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 .prose pre code {
-  background: none;
   padding: 0;
+  background: none;
+  font-size: inherit;
 }
 .prose img {
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
   max-width: 100%;
   height: auto;
+  border-radius: var(--radius-card);
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  outline-offset: -1px;
 }
 .prose hr {
-  border-color: rgba(255, 255, 255, 0.1);
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.prose th,
+.prose td {
+  padding: var(--space-xs) var(--space-md) var(--space-xs) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  text-align: left;
+}
+.prose th {
+  font-weight: 500;
+  color: var(--color-ink);
 }
 .prose details {
-  background: var(--color-secondary-1);
-  border-radius: 8px;
-  padding: 10px 14px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
 }
 .prose summary {
   cursor: pointer;
-  color: #fff;
   font-weight: 500;
+  color: var(--color-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .prose a {
+    transition: none;
+  }
+}
+
+/* ---- Phones: the page links move to a bar at the thumb ---- */
+
+.tabbar-space {
+  display: none;
+}
+@media (max-width: 60rem) {
+  .tabbar-space {
+    display: block;
+    height: calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Written out only on paper. */
+.print-only {
+  display: none;
+}
+
+/* ---- Paper: every page prints dark ink on a light sheet ---- */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --color-paper: var(--color-sheet);
+    --color-paper-2: var(--color-sheet);
+    --color-paper-3: var(--color-sheet-2);
+    --color-ink: var(--color-sheet-ink);
+    --color-ink-2: var(--color-sheet-ink);
+    --color-muted: var(--color-sheet-muted);
+    --color-rule: var(--color-sheet-rule);
+    --color-rule-2: var(--color-sheet-rule);
+    --color-cool: var(--color-sheet-muted);
+    --color-accent: var(--color-sheet-ink);
+  }
+  html {
+    background: var(--color-sheet);
+  }
+  .slab,
+  .mast,
+  .skip,
+  .tabbar-space,
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
 }

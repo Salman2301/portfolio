@@ -1,7 +1,7 @@
 {
   "name": "Salman",
   "short_name": "Salman",
-  "description": "Full-stack engineer, builder of vibeboard, CrossFitOS and hookflock, and author of The Crab Inside You.",
+  "description": "Full-stack engineer, builder of vibeboard and nine Wix apps, and author of The Crab Inside You.",
   "start_url": "/",
   "icons": [
     {
@@ -15,7 +15,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#1e1e1e",
-  "background_color": "#1e1e1e",
+  "theme_color": "#0f1216",
+  "background_color": "#0f1216",
   "display": "standalone"
 }

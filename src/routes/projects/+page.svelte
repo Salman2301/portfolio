@@ -6,63 +6,141 @@
   const featured = PROJECTS.filter((p) => p.featured);
   const client = PROJECTS.filter((p) => !p.featured && p.kind === "client");
   const more = PROJECTS.filter((p) => !p.featured && p.kind !== "client");
+
+  const [lead, ...others] = featured;
+
+  const groups = [
+    { id: "now", label: "Building now", count: featured.length },
+    { id: "client", label: "Client work at Buildway AI", count: client.length },
+    { id: "more", label: "Open source and experiments", count: more.length },
+  ];
 </script>
 
 <Seo
   title="Projects · Salman"
-  description="What Salman builds: vibeboard, hookflock, a terminal workspace, client work at Buildway AI and open-source experiments."
+  description="What Salman builds: vibeboard, nine Wix apps, a terminal workspace, client work at Buildway AI and open-source experiments."
 />
 
-<div class="container">
-  <header class="page-head">
-    <p class="eyebrow">Projects</p>
-    <h1 class="page-title">Things I've <span class="accent">built</span></h1>
-    <p class="lede">
-      Products I'm building now, client work, open source and small experiments. Most started because I wanted the
-      tool myself.
-    </p>
-  </header>
-
-  <section aria-labelledby="now">
-    <h2 id="now" class="section-title">Building now</h2>
-    <div class="grid-featured">
-      {#each featured as project}
-        <ProjectCard {project} showImage />
+<!-- The page opens with its own index: the three groups and how many each holds. -->
+<header class="container page-head">
+  <div class="page-head__words">
+    <h1>Things I’ve built</h1>
+    <p class="lead">Most started because I wanted the tool myself.</p>
+  </div>
+  <nav class="groups" aria-label="On this page">
+    <ul class="rows">
+      {#each groups as group}
+        <li>
+          <a class="groups__link" href="#{group.id}">
+            <span>{group.label}</span>
+            <span class="measured cool">{group.count}</span>
+          </a>
+        </li>
       {/each}
-    </div>
-  </section>
+    </ul>
+  </nav>
+</header>
 
-  <section aria-labelledby="client">
-    <h2 id="client" class="section-title">Client work at Buildway AI</h2>
-    <div class="grid-small">
-      {#each client as project}
-        <ProjectCard {project} />
-      {/each}
-    </div>
-  </section>
+<section class="container section--s" aria-labelledby="now">
+  <div class="head">
+    <h2 id="now">Building now</h2>
+  </div>
+  <div class="panels work">
+    {#if lead}
+      <ProjectCard project={lead} variant="lead" showImage eager />
+    {/if}
+    {#each others as project}
+      <ProjectCard {project} variant="tile" showImage />
+    {/each}
+  </div>
+</section>
 
-  <section aria-labelledby="more" class="last">
-    <h2 id="more" class="section-title">Open source and experiments</h2>
-    <div class="grid-small">
-      {#each more as project}
-        <ProjectCard {project} />
-      {/each}
-    </div>
-  </section>
-</div>
+<section class="container section" aria-labelledby="client">
+  <div class="head">
+    <h2 id="client">Client work at Buildway AI</h2>
+  </div>
+  <div class="rows">
+    {#each client as project}
+      <ProjectCard {project} variant="row" />
+    {/each}
+  </div>
+</section>
 
-<style lang="postcss">
-  section {
-    padding-top: 24px;
-    padding-bottom: 24px;
+<section class="container section" aria-labelledby="more">
+  <div class="head">
+    <h2 id="more">Open source and experiments</h2>
+  </div>
+  <div class="rows">
+    {#each more as project}
+      <ProjectCard {project} variant="row" />
+    {/each}
+  </div>
+</section>
+
+<style>
+  .page-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    align-items: end;
+    padding-top: var(--space-3xl);
   }
-  section.last {
-    padding-bottom: 80px;
+  .page-head__words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    grid-column: 1 / span 7;
   }
-  .grid-featured {
-    @apply grid gap-5 mt-5 md:grid-cols-2;
+  .groups {
+    grid-column: 8 / -1;
   }
-  .grid-small {
-    @apply grid gap-5 mt-5 sm:grid-cols-2 lg:grid-cols-3;
+  .groups ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .groups__link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-sm);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-ink-2);
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .groups__link:hover {
+    color: var(--color-ink);
+  }
+  .groups__link .measured {
+    font-size: var(--text-md);
+    font-weight: 400;
+  }
+
+  .work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work :global(.project--lead) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 60rem) {
+    .page-head {
+      padding-top: var(--space-2xl);
+    }
+    .page-head__words,
+    .groups {
+      grid-column: 1 / -1;
+    }
+    .work {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .groups__link {
+      transition: none;
+    }
   }
 </style>

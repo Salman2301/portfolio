@@ -1,9 +1,11 @@
 ---
 title: "vibeboard: every screen of your app on one board"
 description: "Why I built vibeboard, a board of every screen of an app captured by its e2e flows and tied to git, where a comment on a screenshot becomes a coding-agent task."
-date: 2028-12-17
+date: 2026-12-17
 tags: [vibeboard, open source, e2e testing, coding agents]
 image: /asset/projects/vibeboard-board.jpg
+imageSize: [1600, 1000]
+imageAlt: "The vibeboard board: two user flows as lanes of screenshots, with pinned comments beside them"
 ---
 
 Every app is really a collection of screens. But the screens you picture in your head drift away from the ones

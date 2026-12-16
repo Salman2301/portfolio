@@ -1,33 +1,9 @@
-// The resume as data, from Salman_Resume (9).pdf (December 2028).
+// The resume as data, from Salman_Resume (9).pdf (December 2026).
 
-export const RESUME_UPDATED = "2028-12-17";
+export const RESUME_UPDATED = "2026-12-17";
 export const RESUME_PDF = "/asset/pdf/Resume.pdf";
 
-export const SKILLS: { label: string; items: string[] }[] = [
-  { label: "Languages", items: ["JavaScript", "TypeScript", "CSS", "SQL", "Node.js", "Python", "Go", "Rust"] },
-  {
-    label: "Frameworks and libraries",
-    items: [
-      "React",
-      "Svelte",
-      "SvelteKit",
-      "Next.js",
-      "Radix",
-      "Tailwind CSS",
-      "React Query",
-      "Express",
-      "Chart.js",
-      "Stripe",
-      "Yup",
-      "Zod",
-      "React Hook Form",
-      "Mongoose",
-      "Knex",
-    ],
-  },
-  { label: "Tools", items: ["Git", "VS Code", "Docker", "PostgreSQL", "Neovim", "Bash"] },
-  { label: "Cloud", items: ["GCP", "AWS"] },
-];
+// Technical skills are the same list the home page shows: SKILL_GROUPS in lib/constant/tool.ts.
 
 export interface Job {
   title: string;

@@ -1,8 +1,11 @@
 <script lang="ts">
   import { base } from "$app/paths";
   import Seo from "../../component/global/Seo.svelte";
-  import { BOOK, SNEAK_PEEK } from "$lib/content/book";
+  import { BOOK, SNEAK_PEEK, chapterEntry, splitBlurb } from "$lib/content/book";
   import { bookSchema } from "$lib/seo/schema";
+
+  const { story, promise } = splitBlurb(BOOK.blurb);
+  const chapters = BOOK.contents.map(chapterEntry);
 </script>
 
 <Seo
@@ -14,198 +17,290 @@
   schema={bookSchema()}
 />
 
-<div class="book-page">
-  <section class="hero">
-    <div class="container hero-inner">
-      <img class="cover" src="{base}{BOOK.cover}" alt="Cover of {BOOK.title} by {BOOK.author}" width="800" height="1280" />
-      <div class="copy">
-        <p class="eyebrow">E-book by {BOOK.author}</p>
-        <h1 class="title">{BOOK.title}</h1>
-        <p class="subtitle">{BOOK.subtitle}</p>
-        <p class="blurb">{BOOK.blurb}</p>
-        <ul class="facts" aria-label="Book details">
-          <li>{BOOK.pages} pages</li>
-          <li>{BOOK.formats.join(" + ")}</li>
-          <li>30-day first crab plan</li>
-        </ul>
-        <div class="ctas">
-          <a class="btn btn-primary buy" href={BOOK.buyUrl} rel="noopener">Buy for {BOOK.price}</a>
-          <a class="btn btn-ghost light" href="#sneak-peek">Read the sneak peek</a>
+<!-- The counter: the book on one side, its price and the way to buy it on the other. -->
+<section class="container counter-wrap" aria-labelledby="book-name">
+  <div class="panels counter">
+    <figure class="counter__cover">
+      <img src="{base}{BOOK.cover}" alt="Cover of {BOOK.title} by {BOOK.author}" width="800" height="1280" />
+    </figure>
+    <div class="counter__copy">
+      <div class="counter__words">
+        <h1 id="book-name">{BOOK.title}</h1>
+        <p class="lead">{BOOK.subtitle}</p>
+      </div>
+      <div class="buy">
+        <div class="buy__offer">
+          <p class="buy__price">{BOOK.price}</p>
+          <dl class="facts">
+            <dt>Length</dt>
+            <dd>{BOOK.pages} pages</dd>
+            <dt>Formats</dt>
+            <dd>{BOOK.formats.join(" + ")}</dd>
+            <dt>Included</dt>
+            <dd>30-day first crab plan</dd>
+            <dt>Author</dt>
+            <dd class="person">{BOOK.author}</dd>
+          </dl>
         </div>
-        <p class="small">Sold on Gumroad. Instant download, DRM-free PDF and EPUB.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={BOOK.buyUrl} rel="noopener">Buy for {BOOK.price}</a>
+          <a class="btn" href="#sneak-peek">Read the sneak peek</a>
+        </div>
+        <p class="buy__terms">Sold on Gumroad. Instant download, DRM-free PDF and EPUB.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="container inside" aria-labelledby="inside">
-    <h2 id="inside" class="section-title">What's inside</h2>
-    <ol class="toc">
-      {#each BOOK.contents as chapter}<li>{chapter}</li>{/each}
-    </ol>
-  </section>
+<section class="container section statement" aria-label="What the book is about">
+  <p class="statement__story">{story}</p>
+  {#if promise}
+    <p class="statement__promise">{promise}</p>
+  {/if}
+</section>
 
-  <section class="peek" id="sneak-peek" aria-labelledby="peek-title">
-    <div class="container peek-inner">
-      <p class="eyebrow">Free sneak peek</p>
-      <h2 id="peek-title" class="section-title">The first pages</h2>
-      <p class="note">The introduction and the opening of chapter 1, as they appear in the book.</p>
-      <article class="paper">
-        {#each SNEAK_PEEK as section}
-          <h3>{section.heading}</h3>
-          {#each section.paragraphs as paragraph}
-            <p>{paragraph}</p>
-          {/each}
+<section class="container section inside" aria-labelledby="inside">
+  <h2 id="inside">What’s inside</h2>
+  <ol class="rows chapters" role="list">
+    {#each chapters as chapter}
+      <li>
+        <span class="chapters__number measured cool">{chapter.number}</span>
+        <span class="chapters__title">{chapter.title}</span>
+      </li>
+    {/each}
+  </ol>
+</section>
+
+<section class="container section" id="sneak-peek" aria-labelledby="peek-title">
+  <div class="head">
+    <h2 id="peek-title">The first pages</h2>
+    <p class="head__lead muted">
+      The introduction and the opening of chapter 1, free to read, as they appear in the book.
+    </p>
+  </div>
+  <div class="peek">
+    <!-- The excerpt sits on a light sheet, the one place the site turns to paper. -->
+    <article class="sheet">
+      {#each SNEAK_PEEK as section}
+        <h3>{section.heading}</h3>
+        {#each section.paragraphs as paragraph}
+          <p>{paragraph}</p>
         {/each}
-        <p class="fade-out">…</p>
-      </article>
-      <div class="peek-end">
-        <p>
-          The book goes on with where the crab story comes from, real stories of lottery winners and athletes who
-          got pulled back, and a step-by-step way to find, list and tackle your own crabs.
-        </p>
-        <a class="btn btn-primary" href={BOOK.buyUrl} rel="noopener">Keep reading: {BOOK.price}</a>
-      </div>
-    </div>
-  </section>
-</div>
+      {/each}
+      <p class="sheet__end">…</p>
+    </article>
+    <aside class="peek__buy">
+      <p>
+        The book goes on with where the crab story comes from, real stories of lottery winners and athletes who
+        got pulled back, and a step-by-step way to find, list and tackle your own crabs.
+      </p>
+      <a class="btn btn--primary" href={BOOK.buyUrl} rel="noopener">Keep reading: {BOOK.price}</a>
+    </aside>
+  </div>
+</section>
 
-<style lang="postcss">
-  .book-page div {
-    background: transparent;
+<style>
+  .counter-wrap {
+    padding-top: var(--space-2xl);
   }
-  .hero {
-    background: radial-gradient(ellipse at 25% 40%, #0f3a4a 0%, #0a1c25 55%, #07131a 100%);
+  .counter {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
-  .hero-inner {
-    @apply flex flex-col md:flex-row items-center gap-10 md:gap-16;
-    padding-top: 48px;
-    padding-bottom: 64px;
+  .counter__cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: var(--space-xl);
+    background: var(--color-paper-3);
   }
-  @media (min-width: 768px) {
-    .hero-inner {
-      padding-top: 120px;
-      padding-bottom: 88px;
-    }
+  .counter__cover img {
+    width: min(100%, 320px);
+    border-radius: var(--radius-chip);
+    outline: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+    outline-offset: -1px;
   }
-  .cover {
-    width: min(260px, 70vw);
-    height: auto;
-    border-radius: 4px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-    flex: 0 0 auto;
+  .counter__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding: var(--space-2xl);
   }
-  @media (min-width: 768px) {
-    .cover {
-      width: 320px;
-    }
+  .counter__words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
   }
-  .title {
-    color: #f4ead9;
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    margin-top: 8px;
+  .counter__words h1 {
+    max-width: 10ch;
   }
-  .subtitle {
-    color: #e8412e;
-    font-size: 1.25rem;
-    font-weight: 500;
-    margin-top: 8px;
-  }
-  .blurb {
-    color: #d9d2c4;
-    line-height: 1.7;
-    margin-top: 20px;
-    max-width: 58ch;
-  }
-  .facts {
-    @apply flex flex-wrap gap-2 mt-6;
-  }
-  .facts li {
-    color: #f4ead9;
-    border: 1px solid rgba(244, 234, 217, 0.35);
-    border-radius: 999px;
-    padding: 4px 14px;
-    font-size: 0.9rem;
-  }
-  .ctas {
-    @apply flex flex-wrap gap-3 mt-8;
-  }
+
   .buy {
-    background: #e8412e;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-rule);
   }
-  .buy:hover {
-    background: #c7321f;
+  .buy__offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-lg) var(--space-2xl);
   }
-  .light {
-    color: #f4ead9;
-    border-color: rgba(244, 234, 217, 0.4);
+  /* The price is the offer, so it is set as the largest reading on the page. */
+  .buy__price {
+    font-size: var(--text-display);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
   }
-  .small {
-    @apply text-xs mt-3;
-    color: #b9b2a5;
+  .buy__terms {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
   }
+
+  .statement {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-lg);
+    align-items: end;
+  }
+  .statement__story {
+    grid-column: 1 / span 8;
+    max-width: 24ch;
+    font-size: var(--text-section);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  .statement__promise {
+    grid-column: 9 / -1;
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    color: var(--color-ink-2);
+  }
+
   .inside {
-    padding-top: 56px;
-    padding-bottom: 40px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    align-items: start;
   }
-  .toc {
-    @apply mt-5 grid gap-2 md:grid-cols-2;
-    counter-reset: none;
+  .inside h2 {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-xl));
+    grid-column: 1 / span 4;
   }
-  .toc li {
-    @apply rounded-md px-4 py-3;
-    background: var(--color-secondary-1);
+  .chapters {
+    grid-column: 5 / -1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
+  .chapters li {
+    display: grid;
+    grid-template-columns: var(--space-xl) minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: baseline;
+    padding-block: var(--space-md);
+  }
+  .chapters__number {
+    font-size: var(--text-md);
+  }
+  .chapters__title {
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
   .peek {
-    padding-top: 40px;
-    padding-bottom: 88px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    align-items: start;
   }
-  .peek-inner {
-    max-width: 820px;
+  .sheet {
+    grid-column: 1 / span 8;
+    padding: var(--space-2xl);
+    border-radius: var(--radius-card);
+    background: var(--color-sheet);
+    color: var(--color-sheet-ink);
+    font-size: 1.125rem;
+    line-height: 1.75;
   }
-  .note {
-    @apply text-sm mt-2;
+  .sheet h3 {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-xl);
+    color: var(--color-sheet-ink);
   }
-  .book-page .paper {
-    margin-top: 24px;
-    background: #f4ead9;
-    color: #2a2622;
-    border-radius: 8px;
-    padding: 28px 22px;
-    font-family: Lora, Georgia, serif;
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  }
-  @media (min-width: 768px) {
-    .book-page .paper {
-      padding: 48px 56px;
-    }
-  }
-  .paper h3 {
-    font-family: Roboto, sans-serif;
-    font-weight: 700;
-    font-size: 1.4rem;
-    color: #111;
-    margin-top: 1.6em;
-    margin-bottom: 0.6em;
-  }
-  .paper h3:first-child {
+  .sheet h3:first-child {
     margin-top: 0;
   }
-  .paper p + p {
-    margin-top: 0.9em;
+  .sheet p {
+    max-width: 56ch;
   }
-  .fade-out {
-    text-align: center;
-    color: #8a8176;
+  .sheet p + p {
+    margin-top: var(--space-md);
   }
-  .peek-end {
-    @apply flex flex-col items-start gap-4 mt-8;
+  .sheet .sheet__end {
+    color: var(--color-sheet-muted);
   }
-  .peek-end p {
-    line-height: 1.7;
-    max-width: 62ch;
+  .sheet ::selection {
+    background: color-mix(in oklab, var(--color-accent) 45%, transparent);
+  }
+  .peek__buy {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-xl));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    grid-column: 9 / -1;
+    color: var(--color-ink-2);
+  }
+
+  @media (max-width: 60rem) {
+    .counter-wrap {
+      padding-top: var(--space-lg);
+    }
+    .counter {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .counter__cover {
+      padding: var(--space-lg);
+    }
+    .counter__cover img {
+      width: min(52%, 220px);
+    }
+    .counter__copy {
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+    }
+    .statement__story,
+    .statement__promise,
+    .inside h2,
+    .chapters,
+    .sheet,
+    .peek__buy {
+      grid-column: 1 / -1;
+    }
+    .inside h2,
+    .peek__buy {
+      position: static;
+    }
+    .sheet {
+      padding: var(--space-lg);
+      font-size: 1.0625rem;
+    }
   }
 </style>

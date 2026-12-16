@@ -6,6 +6,15 @@ export interface ProjectLink {
   href: string;
 }
 
+/** One app of a family, shown as a tile that links to its public listing. */
+export interface ProjectApp {
+  name: string;
+  /** What it does, in the words of its own listing. */
+  line: string;
+  href: string;
+  icon: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -15,6 +24,12 @@ export interface Project {
   tags: string[];
   links: ProjectLink[];
   image?: string;
+  /** The picture's pixel size, [width, height]. */
+  imageSize?: [number, number];
+  /** What the picture shows, for people who cannot see it. */
+  imageAlt?: string;
+  /** A family of apps, shown in place of a picture. */
+  apps?: ProjectApp[];
   featured?: boolean;
   kind: "product" | "open-source" | "client" | "experiment";
 }
@@ -26,25 +41,83 @@ export const PROJECTS: Project[] = [
     tagline: "Every screen of your app on one board, tied to git.",
     description:
       "Runs your Playwright and Maestro e2e flows, lays every screenshot out as a board of user flows and ties each one to the exact git state it came from. A comment pinned on a screenshot becomes a coding-agent task in T3 Code. When the agent's turn ends, the flows run again and the result shows up as a try next to the screen, ready to compare and apply.",
-    year: "2028",
+    year: "2026",
     tags: ["TypeScript", "React", "Playwright", "Maestro", "MCP", "Git"],
     links: [
       { label: "GitHub", href: "https://github.com/Salman2301/vibeboard" },
       { label: "Read the post", href: "/blog/vibeboard" },
     ],
     image: "/asset/projects/vibeboard-board.jpg",
+    imageSize: [1600, 1000],
+    imageAlt: "The vibeboard board: two user flows as lanes of screenshots, with pinned comments beside them",
     featured: true,
     kind: "open-source",
   },
   {
-    slug: "hookflock",
-    name: "hookflock",
-    tagline: "The Instagram carousel studio for app founders.",
+    slug: "wix-apps",
+    name: "Wix apps",
+    tagline: "Nine small apps on the Wix App Market.",
     description:
-      "A Mac app that looks at what works in your niche through Meta's official API, helps you write your own carousel for your app, and posts or schedules it to Instagram. A local MCP server lets Claude Code, Codex, Cursor or Gemini CLI drive it. One-time lifetime license, no subscription.",
-    year: "2028",
-    tags: ["Electron", "React", "Next.js", "Cloudflare", "MCP"],
-    links: [{ label: "hookflock.ascodelabs.com", href: "https://hookflock.ascodelabs.com" }],
+      "A family of apps for Wix sites, each built to do one job well: printing, site search, tables from Google Sheets, a catalog flipbook, a before and after slider, comments, property listings, testimonials and AI try-on.",
+    year: "2026",
+    tags: ["Wix CLI", "React", "TypeScript"],
+    links: [],
+    apps: [
+      {
+        name: "Printwell",
+        line: "Clean printouts and PDFs of any page, one click",
+        href: "https://www.wix.com/app-market/salman2301-print-me-v2",
+        icon: "/asset/wix/printwell.png",
+      },
+      {
+        name: "Searchwell",
+        line: "Site search bar: instant results, forgives typos",
+        href: "https://www.wix.com/app-market/salman2301-searchwell-site-search",
+        icon: "/asset/wix/searchwell.png",
+      },
+      {
+        name: "Tablewell",
+        line: "Google Sheets table: live, searchable, sortable",
+        href: "https://www.wix.com/app-market/salman2301-tablewell-sheet-tables",
+        icon: "/asset/wix/tablewell.png",
+      },
+      {
+        name: "Flipwell",
+        line: "Product catalog flipbook with Save as PDF",
+        href: "https://www.wix.com/app-market/salman2301-flipwell-catalog-flipbook",
+        icon: "/asset/wix/flipwell.png",
+      },
+      {
+        name: "Revealwell",
+        line: "Before and after slider for image comparison",
+        href: "https://www.wix.com/app-market/salman2301-revealwell-before-after",
+        icon: "/asset/wix/revealwell.png",
+      },
+      {
+        name: "Talkwell",
+        line: "Spam-free threaded comments for any page",
+        href: "https://www.wix.com/app-market/salman2301-talkwell-comments",
+        icon: "/asset/wix/talkwell.png",
+      },
+      {
+        name: "Homewell",
+        line: "Property listings with search and enquiry forms",
+        href: "https://www.wix.com/app-market/salman2301-homewell-property-listings",
+        icon: "/asset/wix/homewell.png",
+      },
+      {
+        name: "Praisewell",
+        line: "Collect, approve and show customer testimonials",
+        href: "https://www.wix.com/app-market/salman2301-praisewell-testimonials",
+        icon: "/asset/wix/praisewell.png",
+      },
+      {
+        name: "Try On AI",
+        line: "Shoppers try on your products from a selfie",
+        href: "https://www.wix.com/app-market/salman2301-try-on-ai",
+        icon: "/asset/wix/try-on-ai.png",
+      },
+    ],
     featured: true,
     kind: "product",
   },
@@ -60,6 +133,9 @@ export const PROJECTS: Project[] = [
       { label: "Open it", href: "https://salman2301.github.io" },
       { label: "GitHub", href: "https://github.com/Salman2301/salman2301.github.io" },
     ],
+    image: "/asset/projects/terminal-workspace.jpg",
+    imageSize: [2000, 1250],
+    imageAlt: "The terminal workspace split into three panes: a terminal, markdown notes and a stopwatch",
     featured: true,
     kind: "open-source",
   },

@@ -64,6 +64,19 @@ export const SNEAK_PEEK: PeekSection[] = [
   },
 ];
 
+/** The blurb's first sentence is the story; the rest is what the book does with it. */
+export function splitBlurb(blurb: string): { story: string; promise: string } {
+  const end = blurb.indexOf(". ");
+  if (end === -1) return { story: blurb, promise: "" };
+  return { story: blurb.slice(0, end + 1), promise: blurb.slice(end + 1).trim() };
+}
+
+/** "1. The Crab story" becomes its number and its title; an unnumbered part keeps its whole line. */
+export function chapterEntry(line: string): { number: string; title: string } {
+  const numbered = /^(\d+)\.\s+(.*)$/.exec(line);
+  return numbered ? { number: numbered[1], title: numbered[2] } : { number: "", title: line };
+}
+
 export function wordCount(sections: PeekSection[]): number {
   return sections
     .flatMap((s) => [s.heading, ...s.paragraphs])

@@ -6,12 +6,14 @@ export const SITE = {
   fullName: "Salman K.A.A",
   title: "Salman · Full-stack engineer and author",
   description:
-    "Salman is a full-stack engineer who builds SaaS products and developer tools (vibeboard, hookflock) and wrote the e-book The Crab Inside You.",
+    "Salman is a full-stack engineer who builds SaaS products and developer tools (vibeboard, nine apps on the Wix App Market) and wrote the e-book The Crab Inside You.",
   email: "admin@salman2301.com",
   role: "Full-Stack Engineer",
   company: "Buildway AI",
   companyLink: "https://buildway.ai",
   twitterHandle: "@salman2301",
+  /** The year shown in the footer. */
+  copyrightYear: 2028,
   defaultImage: "/asset/og/site.jpg",
   social: {
     github: "https://github.com/salman2301",

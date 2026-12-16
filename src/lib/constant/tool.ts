@@ -1,173 +1,96 @@
-export type ToolType = "design" | "backend" | "platform" | "tool";
-interface ToolData {
+// Skills, grouped by the kind of work they do. The home page and the resume
+// both read this list. Every name is on the resume, on a project page or in
+// the experience notes; `core` marks the ones I reach for first.
+
+export interface Skill {
   name: string;
-  rank: number;
-  icon: string;
-  type: ToolType;
-  highlight?: boolean;
+  core?: boolean;
 }
 
-const data: Record<ToolType, ToolData[]> = {
-  tool: [
-    {
-      name: "Git",
-      rank: 8,
-      icon: "git",
-      type: "tool",
-      highlight: true,
-    },
-    {
-      name: "Typescript",
-      rank: 10,
-      icon: "typescript",
-      type: "tool",
-      highlight: true,
-    },
-    {
-      name: "Jest",
-      rank: 4,
-      icon: "jest",
-      type: "tool",
-    },
-    {
-      name: "Github Action",
-      rank: 6,
-      icon: "github",
-      type: "tool",
-    },
-    {
-      name: "Docker",
-      rank: 8,
-      icon: "docker",
-      type: "tool",
-    },
-    {
-      name: "Let's encrypt",
-      rank: 7,
-      icon: "encrypt",
-      type: "tool"
-    }
-  ],
-  backend: [
-    {
-      name: "Trpc",
-      rank: 6,
-      icon: "trpc",
-      type: "backend",
-      highlight: true,
-    },
-    {
-      name: "NextJS",
-      rank: 6,
-      icon: "nextjs",
-      type: "backend",
-      highlight: true,
-    },
-    {
-      name: "Nodejs",
-      rank: 3,
-      icon: "nodejs",
-      type: "backend",
-    },
-    {
-      name: "Prisma",
-      rank: 3,
-      icon: "prisma",
-      type: "backend",
-    },
-    {
-      name: "Python",
-      rank: 5,
-      icon: "python",
-      type: "backend",
-    },
-    {
-      name: "Docker",
-      rank: 4,
-      icon: "docker",
-      type: "backend",
-    },
-  ],
-  design: [
-    {
-      name: "Svelte",
-      rank: 10,
-      icon: "svelte",
-      type: "design",
-      highlight: true,
-    },
-    {
-      name: "TailwindCSS",
-      rank: 7,
-      icon: "tailwindCSS",
-      type: "design",
-      highlight: true,
-    },
-    {
-      name: "React",
-      rank: 6,
-      icon: "react",
-      type: "design",
-    },
-    {
-      name: "Figma",
-      rank: 8,
-      icon: "figma",
-      type: "design",
-    },
-    {
-      name: "Adobe XD",
-      rank: 8,
-      icon: "adobe_xd",
-      type: "design",
-    },
-    {
-      name: "CSS",
-      rank: 6,
-      icon: "css",
-      type: "design",
-    },
-  ],
-  platform: [
-    {
-      name: "VS CODE",
-      rank: 10,
-      icon: "vscode",
-      type: "platform",
-      highlight: true,
-    },
-    {
-      name: "GCP",
-      rank: 6,
-      icon: "gcp",
-      type: "platform",
-      highlight: true,
-    },
-    {
-      name: "Github",
-      rank: 9,
-      icon: "github",
-      type: "platform",
-    },
-    {
-      name: "AWS",
-      rank: 5,
-      icon: "aws",
-      type: "platform",
-    },
-    {
-      name: "Rest API",
-      rank: 5,
-      icon: "rest_api",
-      type: "platform",
-    },
-    {
-      name: "Debian",
-      rank: 5,
-      icon: "debian",
-      type: "platform",
-    },
-  ],
-};
+export interface SkillGroup {
+  id: string;
+  label: string;
+  items: Skill[];
+}
 
-export default data;
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "languages",
+    label: "Languages",
+    items: [
+      { name: "TypeScript", core: true },
+      { name: "JavaScript" },
+      { name: "SQL" },
+      { name: "Python" },
+      { name: "Go" },
+      { name: "Rust" },
+      { name: "CSS" },
+    ],
+  },
+  {
+    id: "frontend",
+    label: "Frontend",
+    items: [
+      { name: "Svelte", core: true },
+      { name: "SvelteKit" },
+      { name: "React" },
+      { name: "Next.js", core: true },
+      { name: "Tailwind CSS", core: true },
+      { name: "Radix" },
+      { name: "React Query" },
+      { name: "React Hook Form" },
+      { name: "Chart.js" },
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile",
+    items: [{ name: "React Native" }, { name: "RevenueCat" }],
+  },
+  {
+    id: "backend",
+    label: "Backend and data",
+    items: [
+      { name: "Node.js" },
+      { name: "Express" },
+      { name: "tRPC", core: true },
+      { name: "PostgreSQL" },
+      { name: "Prisma" },
+      { name: "Knex" },
+      { name: "Mongoose" },
+      { name: "Stripe" },
+      { name: "Zod" },
+      { name: "Yup" },
+      { name: "REST APIs" },
+      { name: "MCP servers" },
+    ],
+  },
+  {
+    id: "testing",
+    label: "Testing",
+    items: [{ name: "Cypress" }, { name: "Playwright" }, { name: "Maestro" }, { name: "Jest" }],
+  },
+  {
+    id: "cloud",
+    label: "Cloud and tools",
+    items: [
+      { name: "GCP", core: true },
+      { name: "AWS" },
+      { name: "Cloudflare Workers" },
+      { name: "Docker" },
+      { name: "Git", core: true },
+      { name: "GitHub Actions" },
+      { name: "Bash" },
+      { name: "Neovim" },
+      { name: "VS Code", core: true },
+      { name: "Debian" },
+    ],
+  },
+  {
+    id: "design",
+    label: "Design",
+    items: [{ name: "Figma" }, { name: "Adobe XD" }],
+  },
+];
+
+export default SKILL_GROUPS;

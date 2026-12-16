@@ -8,6 +8,8 @@ export interface PostMeta {
   date: string; // YYYY-MM-DD
   tags: string[];
   image?: string;
+  imageSize?: [number, number]; // the picture's pixel size, [width, height]
+  imageAlt?: string; // what the picture shows
   canonical?: string; // set when the post first appeared elsewhere
   originalSource?: string; // e.g. "DEV Community"
   draft: boolean;
@@ -84,12 +86,21 @@ export function toPost(path: string, source: string): Post {
     date: data.date as string,
     tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     image: typeof data.image === "string" ? data.image : undefined,
+    imageSize: toSize(data.imageSize),
+    imageAlt: typeof data.imageAlt === "string" ? data.imageAlt : undefined,
     canonical: typeof data.canonical === "string" ? data.canonical : undefined,
     originalSource: typeof data.originalSource === "string" ? data.originalSource : undefined,
     draft: data.draft === true,
     body,
     readingMinutes: readingTime(body),
   };
+}
+
+/** `[1600, 1000]` in front matter becomes [1600, 1000]; anything else is dropped. */
+function toSize(value: unknown): [number, number] | undefined {
+  if (!Array.isArray(value) || value.length !== 2) return undefined;
+  const [width, height] = value.map(Number);
+  return width > 0 && height > 0 ? [width, height] : undefined;
 }
 
 /** Published posts, newest first. Drafts are left out. */

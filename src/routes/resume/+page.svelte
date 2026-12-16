@@ -1,7 +1,8 @@
 <script lang="ts">
   import { base } from "$app/paths";
   import Seo from "../../component/global/Seo.svelte";
-  import { ACHIEVEMENTS, EXPERIENCE, RESUME_PDF, RESUME_UPDATED, SKILLS } from "$lib/content/resume";
+  import Tool from "../../component/section/Tool.svelte";
+  import { ACHIEVEMENTS, EXPERIENCE, RESUME_PDF, RESUME_UPDATED } from "$lib/content/resume";
   import { formatDate } from "$lib/blog/parse";
   import { SITE } from "$lib/site";
 </script>
@@ -11,138 +12,251 @@
   description="Salman's resume: Full-Stack Engineer at Buildway AI, Infisical contributor, Senior Full-Stack Developer at Oktria, freelance lead developer since 2018."
 />
 
-<div class="container narrow">
-  <header class="page-head">
-    <p class="eyebrow">Resume · updated {formatDate(RESUME_UPDATED)}</p>
-    <h1 class="page-title">{SITE.fullName}</h1>
-    <p class="lede">Full-stack engineer: TypeScript, Svelte, React, Next.js, Node.js and PostgreSQL, on GCP and AWS.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="{base}{RESUME_PDF}" download="Salman_Resume.pdf">Download PDF</a>
-      <a class="btn btn-ghost" href="mailto:{SITE.email}">{SITE.email}</a>
+<header class="container page-head">
+  <div class="page-head__words">
+    <h1>{SITE.fullName}</h1>
+    <p class="lead">Full-stack engineer: TypeScript, Svelte, React, Next.js, Node.js and PostgreSQL, on GCP and AWS.</p>
+  </div>
+  <div class="page-head__side">
+    <div class="actions no-print">
+      <a class="btn btn--primary" href="{base}{RESUME_PDF}" download="Salman_Resume.pdf">Download PDF</a>
+      <a class="btn" href="mailto:{SITE.email}">{SITE.email}</a>
     </div>
-  </header>
-
-  <section aria-labelledby="exp">
-    <h2 id="exp" class="section-title">Work experience</h2>
-    {#each EXPERIENCE as job}
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3 class="job-title">{job.title}</h3>
-            {#if job.link}
-              <a class="company" href={job.link} rel="noopener">{job.company}</a>
-            {:else}
-              <span class="company">{job.company}</span>
-            {/if}
-          </div>
-          <p class="dates">{job.start} – {job.end}</p>
-        </div>
-        <ul class="points">
-          {#each job.points as point}<li>{point}</li>{/each}
-        </ul>
-        <div class="tags">
-          {#each job.tags as tag}<span class="tag">{tag}</span>{/each}
-        </div>
-      </article>
-    {/each}
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills" class="section-title">Technical skills</h2>
-    <dl class="skills">
-      {#each SKILLS as group}
-        <div class="skill-row">
-          <dt>{group.label}</dt>
-          <dd>{group.items.join(", ")}</dd>
-        </div>
-      {/each}
-    </dl>
-  </section>
-
-  <section aria-labelledby="ach" class="last">
-    <h2 id="ach" class="section-title">Online achievements</h2>
-    <ul class="ach">
-      {#each ACHIEVEMENTS as a}
-        <li>
-          <strong>{a.label}:</strong>
-          {a.text}
-          {#if a.href}<a href={a.href} rel="noopener">profile ↗</a>{/if}
-        </li>
-      {/each}
+    <!-- On paper the buttons are gone, so the ways to reach him are written out. -->
+    <ul class="reach print-only" id="resume-reach">
+      <li>{SITE.email}</li>
+      <li>{SITE.url.replace("https://", "")}</li>
+      <li>{SITE.social.github.replace("https://", "")}</li>
+      <li>{SITE.social.linkedin.replace("https://", "")}</li>
     </ul>
-  </section>
-</div>
+    <p class="updated">
+      Updated <time class="measured cool" datetime={RESUME_UPDATED}>{formatDate(RESUME_UPDATED)}</time>
+    </p>
+  </div>
+</header>
 
-<style lang="postcss">
-  .narrow {
-    max-width: 900px;
+<section class="container section--s" aria-labelledby="exp">
+  <div class="head">
+    <h2 id="exp">Work experience</h2>
+  </div>
+  <ol class="rows jobs" role="list">
+    {#each EXPERIENCE as job}
+      <li class="job">
+        <p class="job__when measured cool">{job.start} to {job.end}</p>
+        <div class="job__what">
+          <h3>{job.title}</h3>
+          <p class="job__where">
+            {#if job.link}
+              <a class="link" href={job.link} rel="noopener">{job.company}</a>
+            {:else}
+              <span>{job.company}</span>
+            {/if}
+          </p>
+        </div>
+        <div class="job__did">
+          <ul>
+            {#each job.points as point}<li>{point}</li>{/each}
+          </ul>
+          <p class="job__tags">{job.tags.join(", ")}</p>
+        </div>
+      </li>
+    {/each}
+  </ol>
+</section>
+
+<section class="container section" id="skills" aria-labelledby="skills-title">
+  <Tool heading="Technical skills" />
+</section>
+
+<section class="container section" aria-labelledby="ach">
+  <div class="head">
+    <h2 id="ach">Online achievements</h2>
+  </div>
+  <ul class="rows achievements" role="list">
+    {#each ACHIEVEMENTS as a}
+      <li>
+        <span class="achievements__where">{a.label}</span>
+        <span class="achievements__what">{a.text}</span>
+        {#if a.href}
+          <a class="link no-print" href={a.href} rel="noopener" aria-label="{a.label} profile">Profile</a>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+</section>
+
+<style>
+  .page-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    align-items: end;
+    padding-top: var(--space-3xl);
   }
-  .ctas {
-    @apply flex flex-wrap gap-3 mt-6;
+  .page-head__words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    grid-column: 1 / span 7;
   }
-  section {
-    padding-top: 24px;
-    padding-bottom: 24px;
+  .page-head__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    grid-column: 8 / -1;
   }
-  section.last {
-    padding-bottom: 80px;
+  .updated {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .reach {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .jobs,
+  .achievements {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .job {
-    @apply py-6;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-sm);
+    align-items: baseline;
+    padding-block: var(--space-xl);
   }
-  .job-head {
-    @apply flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1;
+  .job__when {
+    grid-column: 1 / span 2;
   }
-  .job-title {
-    @apply text-white text-lg font-bold;
+  .job__what {
+    grid-column: 3 / span 3;
   }
-  .company {
-    color: var(--color-highlight-1);
+  .job__where {
+    margin-top: var(--space-xs);
+    font-weight: 500;
+    color: var(--color-ink-2);
+  }
+  .job__did {
+    grid-column: 6 / -1;
+  }
+  .job__did ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    padding-left: var(--space-lg);
+    list-style: disc;
+    color: var(--color-ink-2);
+  }
+  .job__did li {
+    max-width: 68ch;
+  }
+  .job__did li::marker {
+    color: var(--color-rule-2);
+  }
+  .job__tags {
+    margin-top: var(--space-md);
+    padding-left: var(--space-lg);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .achievements li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-2xs);
+    align-items: baseline;
+    padding-block: var(--space-md);
+  }
+  .achievements__where {
+    grid-column: 1 / span 4;
+    font-size: var(--text-title);
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.2;
+  }
+  .achievements__what {
+    grid-column: 5 / span 6;
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    color: var(--color-ink-2);
+  }
+  .achievements .link {
+    grid-column: 11 / -1;
+    justify-self: end;
     font-weight: 500;
   }
-  a.company:hover {
-    text-decoration: underline;
-  }
-  .dates {
-    @apply text-sm font-mono;
-    opacity: 0.8;
-  }
-  .points {
-    @apply mt-3 flex flex-col gap-1;
-    list-style: disc;
-    padding-left: 1.2em;
-    line-height: 1.6;
-  }
-  .tags {
-    @apply flex flex-wrap gap-2 mt-3;
-  }
-  .skills {
-    @apply mt-4 flex flex-col gap-3;
-  }
-  .skill-row {
-    @apply grid gap-1 sm:gap-4;
-  }
-  @media (min-width: 640px) {
-    .skill-row {
-      grid-template-columns: 200px 1fr;
+
+  @media (max-width: 60rem) {
+    .page-head {
+      padding-top: var(--space-2xl);
+    }
+    .page-head__words,
+    .page-head__side,
+    .job__when,
+    .job__what,
+    .job__did,
+    .achievements__where,
+    .achievements__what,
+    .achievements .link {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .job {
+      padding-block: var(--space-lg);
     }
   }
-  dt {
-    @apply text-white font-bold;
-  }
-  dd {
-    line-height: 1.6;
-  }
-  .ach {
-    @apply mt-4 flex flex-col gap-2;
-    line-height: 1.6;
-  }
-  .ach strong {
-    color: #fff;
-  }
-  .ach a {
-    color: var(--color-highlight);
-    margin-left: 4px;
+
+  /* On paper: one compact sheet, two columns again, nothing cut across a page. */
+  @media print {
+    .page-head {
+      padding-top: 0;
+      row-gap: var(--space-sm);
+    }
+    .page-head__words {
+      grid-column: 1 / span 8;
+      gap: var(--space-xs);
+    }
+    .page-head__side {
+      grid-column: 9 / -1;
+      gap: var(--space-2xs);
+    }
+    .job {
+      padding-block: var(--space-sm);
+      break-inside: avoid;
+    }
+    .job__when {
+      grid-column: 1 / span 3;
+    }
+    .job__what {
+      grid-column: 4 / -1;
+    }
+    .job__did {
+      grid-column: 4 / -1;
+    }
+    .job__did ul {
+      gap: var(--space-3xs);
+    }
+    .job__tags {
+      margin-top: var(--space-2xs);
+    }
+    .achievements li {
+      padding-block: var(--space-2xs);
+      break-inside: avoid;
+    }
+    .achievements__where {
+      grid-column: 1 / span 3;
+    }
+    .achievements__what {
+      grid-column: 4 / -1;
+    }
   }
 </style>

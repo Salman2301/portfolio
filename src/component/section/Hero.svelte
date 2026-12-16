@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { base } from "$app/paths";
-  import Follow from "../social/Follow.svelte";
   import { SITE } from "$lib/site";
   import { BOOK } from "$lib/content/book";
 
@@ -9,7 +8,8 @@
   let animationInterval: ReturnType<typeof setInterval>;
 
   onMount(() => {
-    animate();
+    // The scramble plays once on load, unless the visitor asked for less motion.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) animate();
     return () => clearInterval(animationInterval);
   });
 
@@ -34,139 +34,173 @@
   }
 </script>
 
-<section class="section-hero container">
-  <div class="intro">
-    <p class="eyebrow">Full-stack engineer · Author</p>
-    <h1 class="heading">
-      I'm
-      <button class="name-matrix" on:click={animate} aria-label="Salman">{nameMatrix}</button>
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__head">
+      I’m
+      <button class="name-matrix" type="button" on:click={animate} aria-label="Salman">{nameMatrix}</button>
     </h1>
-    <p class="tagline">
-      I build SaaS products and developer tools, and lately I wrote a book.
-      {SITE.role} at <a href={SITE.companyLink} rel="noopener">{SITE.company}</a>, freelancing since 2018.
-    </p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="{base}/projects">See my projects</a>
-      <a class="btn btn-ghost" href="{base}/book">Read the book's first pages</a>
+    <div class="hero__foot">
+      <p class="lead">I build SaaS products and developer tools, and I wrote a book.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{base}/projects">See my projects</a>
+        <a class="btn" href="{base}/book">Read the book’s first pages</a>
+      </div>
     </div>
-    <div class="follow">
-      <Follow />
-    </div>
-  </div>
 
-  <div class="spotlight">
-    <a class="spot spot-book" href="{base}/book">
-      <img src="{base}{BOOK.coverSmall}" alt="Cover of {BOOK.title}" width="400" height="640" />
-      <span class="spot-body">
-        <span class="spot-kicker">New e-book</span>
-        <span class="spot-title">{BOOK.title}</span>
-        <span class="spot-text">{BOOK.subtitle}</span>
-        <span class="link-arrow">Read a free sneak peek →</span>
-      </span>
-    </a>
-    <a class="spot spot-vb" href="{base}/blog/vibeboard">
-      <span class="spot-kicker">New open-source project</span>
-      <span class="spot-title mono">vibeboard</span>
-      <span class="spot-text">Every screen of your app on one board, tied to git. Comments become agent tasks.</span>
-      <span class="link-arrow">How it works →</span>
-    </a>
+    <!-- The record: who, where, since when, and what is new. -->
+    <dl class="record">
+      <div>
+        <dt>Role</dt>
+        <dd>{SITE.role}</dd>
+      </div>
+      <div>
+        <dt>At</dt>
+        <dd><a class="link" href={SITE.companyLink} rel="noopener">{SITE.company}</a></dd>
+      </div>
+      <div>
+        <dt>Freelancing since</dt>
+        <dd class="measured cool">2018</dd>
+      </div>
+      <div>
+        <dt>New e-book</dt>
+        <dd><a class="link" href="{base}/book">{BOOK.title}</a></dd>
+      </div>
+      <div>
+        <dt>New open-source project</dt>
+        <dd><a class="link" href="{base}/blog/vibeboard">vibeboard</a></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
-<style lang="postcss">
-  .section-hero {
-    @apply grid gap-12 items-center;
-    padding-top: 56px;
-    padding-bottom: 64px;
+<style>
+  .hero {
+    padding-top: var(--space-3xl);
   }
-  @media (min-width: 900px) {
-    .section-hero {
-      grid-template-columns: 1.15fr 1fr;
-      padding-top: 120px;
-      padding-bottom: 96px;
-    }
+  /* The measure the name is sized against. */
+  .hero > .container {
+    container-type: inline-size;
   }
-  .heading {
-    @apply text-white font-bold;
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    line-height: 1.05;
-    margin-top: 12px;
+  /* The name is the page: one line across the whole measure, one weight, one colour.
+     The line is 4.58em wide at this tracking, so the size is the measure over 4.58;
+     the token is the size for a browser without container units. */
+  .hero__head {
+    max-width: none;
+    /* The capital I's own side space, taken back so its stem stands on the margin. */
+    margin-left: -0.062em;
+    font-size: var(--text-marquee);
+    font-size: calc(100cqi / 4.58);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
   }
   .name-matrix {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 2px;
-    border-bottom: 3px solid var(--color-highlight-1);
+    /* The settled name's box: the scramble plays inside it and never moves the line. */
     display: inline-block;
-    /* fixed width so the scramble never shifts the line; 6 chars of mono */
-    width: 6.6ch;
-    text-align: left;
+    width: 3.115em;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding: 0;
+    border: 0;
+    background: none;
     color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
     cursor: pointer;
   }
-  .tagline {
-    @apply text-lg md:text-xl;
-    line-height: 1.6;
-    margin-top: 20px;
-    max-width: 46ch;
+  .name-matrix:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: var(--space-2xs);
   }
-  .tagline a {
-    color: var(--color-highlight);
-    font-weight: 700;
+  .hero__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-lg) var(--gap-columns);
+    margin-top: var(--space-xl);
   }
-  .ctas {
-    @apply flex flex-wrap gap-3;
-    margin-top: 28px;
-  }
-  .follow {
-    margin-top: 28px;
-  }
-  .follow :global(.social) {
-    @apply justify-start;
-  }
-  .follow :global(p) {
-    @apply text-left;
+  .hero__foot .lead {
+    max-width: 34ch;
+    text-wrap: balance;
   }
 
-  .spotlight {
-    @apply flex flex-col gap-4;
+  /* The thick rule is the seam between the name and the work. */
+  .record {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: var(--space-2xl) 0 0;
+    border-top: var(--rule-thick) solid var(--color-ink);
   }
-  .spot {
-    @apply flex flex-col gap-2 rounded-xl p-5;
-    background: var(--color-secondary-1);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: border-color 0.15s, transform 0.15s;
+  .record > div {
+    padding: var(--space-md) var(--space-md) 0 var(--space-lg);
+    border-left: var(--rule-hair) solid var(--color-rule);
   }
-  .spot:hover {
-    border-color: var(--color-highlight-1);
-    transform: translateY(-2px);
+  .record > div:first-child {
+    padding-left: 0;
+    border-left: 0;
   }
-  .spot-book {
-    @apply flex-row gap-5 items-center;
-    background: linear-gradient(135deg, #0d2a36, #0a1a22);
+  .record dt {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
   }
-  .spot-book img {
-    width: 110px;
-    height: auto;
-    border-radius: 4px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    flex: 0 0 auto;
+  .record dd {
+    margin: var(--space-2xs) 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.3;
+    color: var(--color-ink);
   }
-  .spot-body {
-    @apply flex flex-col gap-2;
+  .record dd.measured {
+    font-size: var(--text-lg);
   }
-  .spot-kicker {
-    @apply text-xs uppercase font-mono;
-    letter-spacing: 0.08em;
-    color: var(--color-highlight-1);
+
+  /* A narrow laptop: three across, then two across the same width, so no value
+     breaks its line and no cell is left empty. */
+  @media (min-width: 60.0625rem) and (max-width: 79.9375rem) {
+    .record {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .record > div {
+      grid-column: span 2;
+      padding-bottom: var(--space-md);
+    }
+    .record > div:nth-child(n + 4) {
+      grid-column: span 3;
+      padding-bottom: 0;
+      border-top: var(--rule-hair) solid var(--color-rule);
+    }
+    .record > div:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
   }
-  .spot-title {
-    @apply text-white text-xl font-bold;
-  }
-  .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .spot-text {
-    @apply text-sm;
-    line-height: 1.5;
+
+  @media (max-width: 60rem) {
+    .hero {
+      padding-top: var(--space-2xl);
+    }
+    .record {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .record > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-hair) solid var(--color-rule);
+      border-left: 0;
+    }
+    .record dd {
+      margin: 0;
+      font-size: var(--text-md);
+      text-align: right;
+    }
+    .record dd.measured {
+      font-size: var(--text-md);
+    }
   }
 </style>

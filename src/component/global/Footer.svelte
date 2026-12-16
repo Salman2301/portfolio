@@ -5,69 +5,118 @@
   import menu from "$lib/constant/menu";
 </script>
 
-<footer class="section-footer" id="contact">
-  <div class="section-divider"></div>
-  <div class="footer-grid">
-    <div class="col">
-      <p class="footer-title">Say hello</p>
-      <p class="footer-text">Open to interesting work, collaborations and questions about my projects or the book.</p>
-      <Follow />
+<footer class="mast" id="contact">
+  <div class="container">
+    <p class="mast__word" aria-hidden="true">Salman</p>
+    <div class="mast__cols">
+      <div class="mast__hello">
+        <p class="label">Say hello</p>
+        <p class="mast__text">Open to interesting work, collaborations and questions about my projects or the book.</p>
+        <Follow />
+      </div>
+      <nav aria-label="Footer">
+        <p class="label">Pages</p>
+        <ul>
+          {#each menu as item}
+            <li><a class="link" href="{base}{item.href}">{item.label}</a></li>
+          {/each}
+          <li><a class="link" href="{base}/rss.xml">RSS feed</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="link" href={SITE.social.terminal} rel="noopener">Terminal workspace</a></li>
+          <li><a class="link" href={SITE.social.devto} rel="me noopener">DEV Community</a></li>
+          <li><a class="link" href={SITE.social.gumroad} rel="noopener">Gumroad</a></li>
+          <li><a class="link" href="https://github.com/salman2301/portfolio" rel="noopener">Source of this site</a></li>
+        </ul>
+      </div>
     </div>
-    <nav class="col" aria-label="Footer">
-      <p class="footer-title">Pages</p>
-      <ul>
-        {#each menu as item}
-          <li><a href="{base}{item.href}">{item.label}</a></li>
-        {/each}
-        <li><a href="{base}/rss.xml">RSS feed</a></li>
-      </ul>
-    </nav>
-    <div class="col">
-      <p class="footer-title">Elsewhere</p>
-      <ul>
-        <li><a href={SITE.social.terminal} rel="noopener">Terminal workspace</a></li>
-        <li><a href={SITE.social.devto} rel="me noopener">DEV Community</a></li>
-        <li><a href={SITE.social.gumroad} rel="noopener">Gumroad</a></li>
-        <li><a href="https://github.com/salman2301/portfolio" rel="noopener">Source of this site</a></li>
-      </ul>
+    <div class="mast__legal">
+      <p>© <span class="measured">{SITE.copyrightYear}</span> Salman</p>
+      <p>Built with SvelteKit and Tailwind CSS</p>
     </div>
   </div>
-  <p class="copy">© {new Date().getFullYear()} Salman · Built with SvelteKit and Tailwind CSS</p>
 </footer>
 
-<style lang="postcss">
-  .section-footer {
-    @apply w-full bg-primary px-6 md:px-10 pb-24 md:pb-8;
+<style>
+  /* The mast: the name set large over the site's links. */
+  .mast {
+    margin-top: var(--section-gap);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    background: var(--color-paper-3);
   }
-  .section-divider {
-    width: 100%;
-    height: 1px;
-    background-color: rgba(55, 55, 55);
+  .mast__word {
+    max-width: none;
+    font-size: clamp(5rem, 19vw, 17rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--color-ink);
   }
-  .footer-grid {
-    @apply grid gap-10 md:grid-cols-3 py-10 mx-auto;
-    max-width: 1100px;
+  .mast__cols {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: var(--rule-hair) solid var(--color-rule);
   }
-  .col :global(.social) {
-    @apply justify-start;
+  .mast__hello {
+    grid-column: 1 / span 6;
   }
-  .col :global(p.hover\:underline) {
-    @apply text-left;
+  .mast__cols > nav {
+    grid-column: 8 / span 2;
   }
-  .footer-title {
-    @apply text-white font-bold mb-3;
+  .mast__cols > div:last-child {
+    grid-column: 10 / -1;
   }
-  .footer-text {
-    @apply text-sm mb-2;
-    max-width: 32ch;
+  .mast__text {
+    max-width: 36ch;
+    margin-top: var(--space-xs);
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    color: var(--color-ink-2);
   }
   ul {
-    @apply flex flex-col gap-2 text-sm;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
   }
-  a:hover {
-    color: var(--color-highlight);
+  li .link {
+    white-space: nowrap;
   }
-  .copy {
-    @apply text-xs text-center opacity-60;
+  .mast__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    margin-top: var(--space-2xl);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  @media (max-width: 60rem) {
+    .mast__hello,
+    .mast__cols > nav,
+    .mast__cols > div:last-child {
+      grid-column: span 6;
+    }
+    .mast__hello {
+      grid-column: 1 / -1;
+    }
+  }
+  /* The narrowest phones: the two lists of links stack, so no label is cut. */
+  @media (max-width: 22.5rem) {
+    .mast__cols > nav,
+    .mast__cols > div:last-child {
+      grid-column: 1 / -1;
+    }
   }
 </style>

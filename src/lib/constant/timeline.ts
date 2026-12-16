@@ -1,4 +1,4 @@
-// Career timeline on the home page, matching the December 2028 resume.
+// Career timeline on the home page, matching the December 2026 resume.
 const data = [
   {
     timeline: "2024-now",

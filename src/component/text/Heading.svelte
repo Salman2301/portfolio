@@ -2,14 +2,11 @@
   export let content: string = "";
 </script>
 
-
 <h1>{content}</h1>
 
-<style lang="postcss">
+<style>
   h1 {
-    @apply text-3xl;
-    @apply mb-8 mt-4;
-    @apply text-center;
-    font-weight: 500;
+    margin: var(--space-md) 0 var(--space-xl);
+    font-size: var(--text-3xl);
   }
 </style>
