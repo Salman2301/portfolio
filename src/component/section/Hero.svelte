@@ -2,7 +2,6 @@
   import { onMount } from "svelte";
   import { base } from "$app/paths";
   import { SITE } from "$lib/site";
-  import { BOOK } from "$lib/content/book";
 
   let nameMatrix = "Salman";
   let animationInterval: ReturnType<typeof setInterval>;
@@ -42,12 +41,12 @@
     </h1>
     <div class="hero__foot">
       <div class="hero__words">
-        <p class="lead">I build SaaS products and developer tools, and I wrote a book.</p>
-        <p class="hero__open">Open to contract work or a full-time role</p>
+        <p class="lead">I build agentic tools: MCP servers, coding-agent workflows and evals.</p>
+        <p class="hero__open">Open to a senior engineer role, full-time or contract</p>
       </div>
       <div class="actions">
         <a class="btn btn--primary" href="{base}/projects">See my projects</a>
-        <a class="btn" href="{base}/book">Read the book’s first pages</a>
+        <a class="btn" href="{base}/resume">View resume</a>
       </div>
     </div>
 
@@ -66,8 +65,8 @@
         <dd class="measured cool">2018</dd>
       </div>
       <div>
-        <dt>New e-book</dt>
-        <dd><a class="link" href="{base}/book">{BOOK.title}</a></dd>
+        <dt>Latest MCP server</dt>
+        <dd><a class="link" href="{base}/projects#orange-inbox">Orange Inbox</a></dd>
       </div>
       <div>
         <dt>New open-source project</dt>

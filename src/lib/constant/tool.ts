@@ -15,6 +15,17 @@ export interface SkillGroup {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
+    id: "ai",
+    label: "AI and agents",
+    items: [
+      { name: "Claude Code", core: true },
+      { name: "MCP servers", core: true },
+      { name: "Claude API" },
+      { name: "Gemini Nano" },
+      { name: "Evals" },
+    ],
+  },
+  {
     id: "languages",
     label: "Languages",
     items: [
@@ -62,7 +73,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Zod" },
       { name: "Yup" },
       { name: "REST APIs" },
-      { name: "MCP servers" },
     ],
   },
   {
