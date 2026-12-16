@@ -146,11 +146,12 @@ export const PROJECTS: Project[] = [
     name: "Orange Inbox",
     tagline: "A Gmail-style inbox on Cloudflare, that Claude can use.",
     description:
-      "Orange Inbox is an open-source webmail client that runs on Cloudflare Workers, D1 and R2. In my copy I added a remote MCP server with OAuth sign-in, so it works as a Claude connector: Claude can list mailboxes, search and read threads, draft, send with attachments, and label or archive mail. I also added a Sent folder and an Unread filter, and sent the original project a fix for large mailboxes.",
+      "My fork of Orange Inbox, an open-source webmail client on Cloudflare Workers, D1 and R2 by Inventive HQ. I added a remote MCP server with OAuth sign-in, so it works as a Claude connector: Claude can list mailboxes, search and read threads, draft, send with attachments, and label or archive mail. I also added a Sent folder and an Unread filter, and sent the original project a fix for large mailboxes.",
     year: "2026",
     tags: ["MCP", "OAuth", "Next.js", "Cloudflare Workers", "D1"],
     links: [
       { label: "GitHub", href: "https://github.com/Salman2301/orange-inbox" },
+      { label: "The MCP server", href: "https://github.com/Salman2301/orange-inbox/tree/main/web/src/lib/mcp" },
       { label: "My pull request", href: "https://github.com/InventiveHQ/orange-inbox/pull/135" },
     ],
     kind: "open-source",
