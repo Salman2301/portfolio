@@ -5,8 +5,8 @@
 
   const featured = PROJECTS.filter((p) => p.featured);
   const client = PROJECTS.filter((p) => !p.featured && p.kind === "client");
-  // Everything open source or experimental, vibeboard and Helix AI first.
-  const order = ["vibeboard", "helix-ai"];
+  // Everything open source or experimental, vibeboard, Orange Inbox and Helix AI first.
+  const order = ["vibeboard", "orange-inbox", "helix-ai"];
   const more = PROJECTS.filter((p) => p.kind === "open-source" || p.kind === "experiment").sort(
     (a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99),
   );
