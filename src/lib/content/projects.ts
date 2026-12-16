@@ -28,6 +28,8 @@ export interface Project {
   imageSize?: [number, number];
   /** What the picture shows, for people who cannot see it. */
   imageAlt?: string;
+  /** A prize or mention the project won, as the organiser names it. */
+  award?: { label: string; href: string };
   /** A family of apps, shown in place of a picture. */
   apps?: ProjectApp[];
   featured?: boolean;
@@ -140,6 +142,28 @@ export const PROJECTS: Project[] = [
     kind: "open-source",
   },
   {
+    slug: "helix-ai",
+    name: "Helix AI",
+    tagline: "An AI sidebar for any website, on Chrome's built-in AI.",
+    description:
+      "A Chrome extension built with a team in two weeks for Google's Built-in AI Challenge 2025: a sidebar chatbot that lets you prompt, talk to the page you are on and attach images, using Chrome's on-device Gemini Nano. It won an Honorable Mention among more than 1,300 submissions.",
+    year: "2025",
+    tags: ["Svelte", "TypeScript", "Chrome extension", "Gemini Nano"],
+    links: [
+      { label: "Chrome Web Store", href: "https://chromewebstore.google.com/detail/helix-ai/bjgjagobelgbchmjkgeimeadpnbgldid" },
+      { label: "Website", href: "https://helix-ai.ascodelabs.com" },
+      { label: "Devpost", href: "https://googlechromeai2025.devpost.com/submissions/790380-helix-ai" },
+    ],
+    award: {
+      label: "Honorable Mention, Google Chrome Built-in AI Challenge 2025",
+      href: "https://developer.chrome.com/blog/ai-challenge-winners-2025",
+    },
+    image: "/asset/projects/helix-ai.jpg",
+    imageSize: [1440, 900],
+    imageAlt: "The Helix AI site: 'Chat with Any Website. Keep Your Privacy Intact.' inside a glowing ring, with an Install Extension button",
+    kind: "experiment",
+  },
+  {
     slug: "tempo",
     name: "TempoApp",
     tagline: "A WhatsApp-based timesheet tool.",
@@ -198,6 +222,9 @@ export const PROJECTS: Project[] = [
       { label: "GitHub", href: "https://github.com/Salman2301/sharekart" },
       { label: "Write-up", href: "/blog/sharekart" },
     ],
+    image: "/asset/blog/sharekart.jpg",
+    imageSize: [2000, 1250],
+    imageAlt: "The Sharekart home feed: buyers' posts listing what they bought, with comments beside them",
     kind: "experiment",
   },
   {
@@ -211,6 +238,9 @@ export const PROJECTS: Project[] = [
       { label: "Try it", href: "https://local-ffmpeg.vercel.app" },
       { label: "GitHub", href: "https://github.com/Salman2301/local-ffmpeg" },
     ],
+    image: "/asset/projects/local-ffmpeg.jpg",
+    imageSize: [1440, 900],
+    imageAlt: "local-ffmpeg: a video file picker, bitrate, resolution and FFmpeg arguments beside a player and a log reading 'FFmpeg loaded successfully'",
     kind: "experiment",
   },
   {

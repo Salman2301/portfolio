@@ -7,11 +7,10 @@
 
 <footer class="mast" id="contact">
   <div class="container">
-    <p class="mast__word" aria-hidden="true">Salman</p>
     <div class="mast__cols">
       <div class="mast__hello">
         <p class="label">Say hello</p>
-        <p class="mast__text">Open to interesting work, collaborations and questions about my projects or the book.</p>
+        <p class="mast__text">Open to contract work or a full-time role, and happy to talk about my projects or the book.</p>
         <Follow />
       </div>
       <nav aria-label="Footer">
@@ -49,22 +48,11 @@
     border-top: var(--rule-hair) solid var(--color-rule);
     background: var(--color-paper-3);
   }
-  .mast__word {
-    max-width: none;
-    font-size: clamp(5rem, 19vw, 17rem);
-    font-weight: 500;
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-    color: var(--color-ink);
-  }
   .mast__cols {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap-columns);
     row-gap: var(--space-xl);
-    margin-top: var(--space-2xl);
-    padding-top: var(--space-xl);
-    border-top: var(--rule-hair) solid var(--color-rule);
   }
   .mast__hello {
     grid-column: 1 / span 6;

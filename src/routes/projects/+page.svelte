@@ -5,7 +5,11 @@
 
   const featured = PROJECTS.filter((p) => p.featured);
   const client = PROJECTS.filter((p) => !p.featured && p.kind === "client");
-  const more = PROJECTS.filter((p) => !p.featured && p.kind !== "client");
+  // Everything open source or experimental, vibeboard and Helix AI first.
+  const order = ["vibeboard", "helix-ai"];
+  const more = PROJECTS.filter((p) => p.kind === "open-source" || p.kind === "experiment").sort(
+    (a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99),
+  );
 
   const [lead, ...others] = featured;
 
@@ -72,7 +76,7 @@
   </div>
   <div class="rows">
     {#each more as project}
-      <ProjectCard {project} variant="row" />
+      <ProjectCard {project} variant="row" showImage anchor={!project.featured} />
     {/each}
   </div>
 </section>

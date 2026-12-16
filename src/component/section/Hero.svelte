@@ -41,7 +41,10 @@
       <button class="name-matrix" type="button" on:click={animate} aria-label="Salman">{nameMatrix}</button>
     </h1>
     <div class="hero__foot">
-      <p class="lead">I build SaaS products and developer tools, and I wrote a book.</p>
+      <div class="hero__words">
+        <p class="lead">I build SaaS products and developer tools, and I wrote a book.</p>
+        <p class="hero__open">Open to contract work or a full-time role</p>
+      </div>
       <div class="actions">
         <a class="btn btn--primary" href="{base}/projects">See my projects</a>
         <a class="btn" href="{base}/book">Read the book’s first pages</a>
@@ -121,6 +124,19 @@
     justify-content: space-between;
     gap: var(--space-lg) var(--gap-columns);
     margin-top: var(--space-xl);
+  }
+  .hero__words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  /* Availability: the one live state on the page. */
+  .hero__open {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 500;
+    color: var(--color-ok);
   }
   .hero__foot .lead {
     max-width: 34ch;

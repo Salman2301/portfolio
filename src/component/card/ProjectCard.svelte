@@ -12,20 +12,41 @@
   export let variant: "case" | "lead" | "tile" | "row" = "tile";
   /** True for a picture that is on screen when the page opens. */
   export let eager = false;
+  /** False when the same project shows twice on a page, so only one carries its anchor id. */
+  export let anchor = true;
 
   const href = (h: string) => (h.startsWith("/") ? `${base}${h}` : h);
   const external = (h: string) => !h.startsWith("/");
 
   $: isYear = /^\d{4}$/.test(project.year);
   $: [imageWidth, imageHeight] = project.imageSize ?? [1600, 1000];
+  // The repo behind a project without a picture, shown as the command that fetches it.
+  $: repo = project.links.map((l) => /^https:\/\/github\.com\/([^/]+\/[^/?#]+)/.exec(l.href)?.[1]).find(Boolean);
 </script>
 
-<article class="project project--{variant}" id={project.slug}>
+<article class="project project--{variant}" class:project--pictured={variant === "row" && showImage} id={anchor ? project.slug : undefined}>
   {#if variant === "row"}
+    {#if showImage}
+      {#if project.image}
+        <figure class="shot project__thumb" data-slot={project.slug} data-kind="product">
+          <img src="{base}{project.image}" alt={project.imageAlt ?? `Screenshot of ${project.name}`} width={imageWidth} height={imageHeight} loading="lazy" />
+        </figure>
+      {:else}
+        <div class="project__thumb project__code" aria-hidden="true">
+          <p><span class="cool">$</span> git clone</p>
+          <p class="muted">github.com/</p>
+          <p class="project__repo">{repo ?? `Salman2301/${project.slug}`}</p>
+          <p class="muted"># {project.tags.join(", ")}</p>
+        </div>
+      {/if}
+    {/if}
     <p class="project__when" class:measured={isYear} class:cool={isYear}>{project.year}</p>
     <div class="project__title">
       <h3>{project.name}</h3>
       <p class="project__tagline">{project.tagline}</p>
+      {#if project.award}
+        <p class="project__award"><a class="link" href={project.award.href} rel="noopener">{project.award.label}</a></p>
+      {/if}
     </div>
     <div class="project__notes">
       <p class="project__desc">{project.description}</p>
@@ -70,6 +91,9 @@
       <div class="project__title">
         <h3>{project.name}</h3>
         <p class="project__tagline">{project.tagline}</p>
+        {#if project.award}
+          <p class="project__award"><a class="link" href={project.award.href} rel="noopener">{project.award.label}</a></p>
+        {/if}
       </div>
       <p class="project__desc">{project.description}</p>
       <div class="project__foot">
@@ -301,6 +325,67 @@
     text-align: right;
   }
 
+  /* A prize, set apart from the tagline. */
+  .project__award {
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* row with a picture: the picture first, then the same notes */
+  .project--pictured {
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .project--pictured .project__thumb {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+  .project--pictured .project__thumb > img {
+    object-position: 50% 0;
+  }
+  .project--pictured .project__when {
+    grid-column: 4 / span 3;
+  }
+  .project--pictured .project__title {
+    grid-column: 4 / span 3;
+    grid-row: 2;
+  }
+  .project--pictured .project__notes {
+    grid-column: 7 / span 4;
+    grid-row: 1 / span 2;
+  }
+  .project--pictured .project__links {
+    grid-row: 1 / span 2;
+  }
+  /* A project without a screenshot shows the command that fetches its code. */
+  .project__code {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2xs);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-paper-3);
+    font-family: var(--font-outlier);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+  .project__code p {
+    max-width: none;
+    overflow-wrap: break-word;
+  }
+  .project__repo {
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
+
   /* Two tiles side by side on a narrow screen: the board's cells tighten. */
   @media (min-width: 60.0625rem) and (max-width: 80rem) {
     .app {
@@ -348,6 +433,14 @@
       flex-direction: row;
       align-items: baseline;
       text-align: left;
+    }
+    .project--pictured .project__thumb,
+    .project--pictured .project__when,
+    .project--pictured .project__title,
+    .project--pictured .project__notes,
+    .project--pictured .project__links {
+      grid-column: 1 / -1;
+      grid-row: auto;
     }
   }
 
