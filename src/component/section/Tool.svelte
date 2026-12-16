@@ -58,9 +58,9 @@
 </script>
 
 <div class="section-tool" bind:this={sectionTool}>
-  <h1 class="title">
+  <h2 class="title">
     <span class="text-highlight-1 pr-1">Tools</span> I have used and enjoy working with.
-  </h1>
+  </h2>
   <div class="cards">
     {#each sortedType as key}
       {@const {heading, icon: Icon} = toolType[key]}

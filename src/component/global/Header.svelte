@@ -1,102 +1,105 @@
 <script lang="ts">
-  import { DownloadIcon, HomeIcon } from 'lucide-svelte';
-
+  import { DownloadIcon } from "lucide-svelte";
+  import { page } from "$app/stores";
+  import { base } from "$app/paths";
   import menu from "$lib/constant/menu";
-  import { base } from '$app/paths';
-  
-  export let activeAnchor:string;
+  import { RESUME_PDF } from "$lib/content/resume";
+
+  $: path = $page.url.pathname.replace(base, "") || "/";
+
+  function isActive(href: string, current: string): boolean {
+    if (href === "/") return current === "/";
+    return current === href || current.startsWith(`${href}/`);
+  }
 </script>
 
-<div class="flex items-center justify-center md:max-w-none max-w-screen-sm">
-  <div class="header shadow-sm">
-    {#each menu as { label, themeName, href, hideMobile, Icon }}
-      <a href="#{href}" class:hidden={hideMobile} class="{hideMobile ? 'hidden md:block' : ''}" >
-        <div
-          class="menu-item {themeName ? `theme-${themeName}` : ''}"
-          class:highlight={activeAnchor===href}
-        >
-          {#if Icon}
-            <div class="md:block hidden bg-transparent text-inherit">
-              <Icon size={20} />
-            </div>
-          {/if}
-          {label}
-        </div>
+<header class="header-wrap">
+  <nav class="header" aria-label="Main">
+    <a href="{base}/" class="brand" aria-label="Salman, home">s<span>/</span></a>
+    {#each menu as { label, href, Icon }}
+      <a
+        href="{base}{href}"
+        class="menu-item"
+        class:highlight={isActive(href, path)}
+        aria-current={isActive(href, path) ? "page" : undefined}
+      >
+        {#if Icon}
+          <span class="icon"><svelte:component this={Icon} size={18} /></span>
+        {/if}
+        {label}
       </a>
     {/each}
-    <div class="flex items-center justify-center text-white">
-      <a href="#resume" class="btn-resume" class:active={activeAnchor==="resume"}>Resume</a>
-      <a href="{base}/asset/pdf/Resume.pdf" download="Salman_Resume" class="bg-highlight-1 rounded-r-md pr-4 pl-2 w-full h-8 flex items-center hover:bg-highlight-1-dark">
-        <DownloadIcon size=20 />
-      </a>
-    </div>
-  </div>
-</div>
+    <a
+      href="{base}{RESUME_PDF}"
+      download="Salman_Resume.pdf"
+      class="btn-download"
+      title="Download resume (PDF)"
+      aria-label="Download resume (PDF)"
+    >
+      <DownloadIcon size={18} />
+    </a>
+  </nav>
+</header>
 <div class="top-blank-space"></div>
 
 <style lang="postcss">
-
-  .header {
-    @apply fixed;
-    z-index: 999;
-    @apply flex justify-center items-center;
-    @apply gap-8;
-    @apply bg-black;
-    height: 60px;
-    bottom: -1px;
-    @apply rounded-md;
-    @apply px-4;
+  .header-wrap {
+    @apply flex items-center justify-center;
   }
-
+  .header {
+    @apply fixed flex items-center rounded-md;
+    z-index: 999;
+    gap: 1.25rem;
+    height: 56px;
+    bottom: 8px;
+    padding: 0 0.75rem;
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    scrollbar-width: none;
+  }
+  .header::-webkit-scrollbar {
+    display: none;
+  }
   @media screen(md) {
     .header {
       bottom: unset;
-      top:30px;
+      top: 24px;
+      gap: 2rem;
+      padding: 0 1rem;
     }
   }
-
+  .brand {
+    @apply font-mono font-bold text-white hidden sm:block;
+    font-size: 1.1rem;
+  }
+  .brand span {
+    color: var(--color-highlight-1);
+  }
   .menu-item {
-    @apply hover:text-highlight;
-    @apply cursor-pointer;
-    @apply bg-black;
-    @apply flex items-center gap-2;
+    @apply flex items-center gap-2 whitespace-nowrap text-sm md:text-base;
+    color: var(--color-secondary);
   }
+  .menu-item:hover,
   .highlight {
-    @apply text-highlight;
+    color: var(--color-highlight);
   }
-  .theme-download {
-    @apply bg-highlight-1;
-    @apply text-white;
-    @apply px-4;
-    @apply rounded-sm;
+  .icon {
+    @apply hidden md:inline-flex;
   }
-  .theme-download:hover {
-    @apply text-white;
-    @apply bg-highlight;
+  .btn-download {
+    @apply flex items-center justify-center rounded-md text-white;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 32px;
+    background: var(--color-highlight-1);
   }
-  
+  .btn-download:hover {
+    background: var(--color-highlight-1-dark);
+  }
   .top-blank-space {
-    height: 40px;
-    @apply h-10 lg:h-0;
-  }
-
-  .btn-resume {
-    @apply bg-highlight-1;
-    @apply h-8;
-    @apply border-r border-r-black;
-    @apply pr-1;
-    @apply w-full;
-    @apply pl-4 pr-2;
-    @apply rounded-l-md;
-    @apply flex;
-    @apply items-center;
-  }
-
-  .btn-resume:hover {
-    @apply hover:bg-highlight-1-dark;
-  }
-
-  .btn-resume.active {
-    @apply bg-highlight-1-dark;
+    @apply h-0 md:h-10;
   }
 </style>

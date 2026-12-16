@@ -70,3 +70,234 @@ div {
 *::-webkit-scrollbar-thumb:active {
   background-color: rgba(187,187,187, 1);
 }
+
+/* ---- shared building blocks for the new pages ---- */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 12px;
+  background: var(--color-highlight-1);
+  color: #fff;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  left: 8px;
+}
+
+main {
+  display: block;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 768px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+.page-head {
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+@media (min-width: 768px) {
+  .page-head {
+    padding-top: 96px;
+  }
+}
+
+.eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-highlight-1);
+}
+
+.page-title {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.page-title .accent {
+  color: var(--color-highlight-1);
+}
+
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 62ch;
+  margin-top: 16px;
+}
+
+.section-title {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--color-highlight-1);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-highlight-1-dark);
+}
+.btn-ghost {
+  border-color: rgba(187, 187, 187, 0.4);
+  color: var(--color-secondary);
+}
+.btn-ghost:hover {
+  border-color: var(--color-highlight);
+  color: var(--color-highlight);
+}
+
+.card {
+  background: var(--color-secondary-1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+.card div {
+  background: transparent;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(187, 187, 187, 0.25);
+  white-space: nowrap;
+}
+
+.link-arrow {
+  color: var(--color-highlight);
+  font-weight: 500;
+}
+.link-arrow:hover {
+  text-decoration: underline;
+}
+
+/* Long-form text: blog posts and the book's sneak peek */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #d4d4d4;
+  max-width: 70ch;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2em;
+}
+.prose h3,
+.prose h4 {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 1.6em;
+}
+.prose a {
+  color: var(--color-highlight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose strong {
+  color: #fff;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li > ul {
+  margin-top: 0.35em;
+}
+.prose blockquote {
+  border-left: 3px solid var(--color-highlight-1);
+  padding-left: 1em;
+  color: #bbb;
+  font-style: italic;
+}
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: #2d2d2d;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose pre {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose img {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 100%;
+  height: auto;
+}
+.prose hr {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.prose details {
+  background: var(--color-secondary-1);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.prose summary {
+  cursor: pointer;
+  color: #fff;
+  font-weight: 500;
+}

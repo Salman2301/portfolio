@@ -12,9 +12,9 @@
 </script>
 
 <div class="section-timeline">
-  <h1 class="heading" in:fade={{ delay: 200, duration: 800 }}>
+  <h2 class="heading" in:fade={{ delay: 200, duration: 800 }}>
     My <span class="text-highlight-1 pr-1">Timeline</span> till now
-  </h1>
+  </h2>
   <div class="timeline-container">
     <div class="line" in:fly={{ y: 200, duration: 1000 }}></div>
     {#each data as { timeline, exp, title, company, companyLink, tags }, index}
@@ -57,7 +57,7 @@
   }
   .section-timeline {
     @apply bg-primary;
-    @apply px-10 py-10;
+    @apply px-4 md:px-10 py-10;
     @apply gap-4;
     min-height: 700px;
   }
@@ -105,8 +105,14 @@
   .item-line.right {
     @apply bg-transparent;
   }
+  @media (max-width: 1023px) {
+    .item-line {
+      display: none;
+    }
+  }
   .item-content {
     width: 320px;
+    max-width: calc(100vw - 32px);
     border-radius: 10px;
     @apply border rounded-md;
     @apply px-2 pt-4;
