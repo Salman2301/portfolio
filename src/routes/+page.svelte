@@ -7,13 +7,16 @@
   import Portfolio from "../component/card/Portfolio.svelte";
   import ProjectCard from "../component/card/ProjectCard.svelte";
   import PostCard from "../component/card/PostCard.svelte";
+  import Contributions from "../component/section/Contributions.svelte";
+  import Recommendations from "../component/section/Recommendations.svelte";
+  import type { PageData } from "./$types";
   import { featuredProjects } from "$lib/content/projects";
   import { posts } from "$lib/blog/posts";
   import { BOOK } from "$lib/content/book";
-  import { RECOMMENDATIONS, RECOMMENDATIONS_URL } from "$lib/content/recommendations";
-  import { formatDate } from "$lib/blog/parse";
-  import { curlApostrophes } from "$lib/format";
+  import { RECOMMENDATIONS } from "$lib/content/recommendations";
   import { personSchema } from "$lib/seo/schema";
+
+  export let data: PageData;
 
   const [lead, ...others] = featuredProjects();
   const latest = posts.slice(0, 3);
@@ -89,36 +92,15 @@
   <div class="readings">
     <Portfolio />
   </div>
+  <div class="readings">
+    <Contributions contributions={data.contributions} />
+  </div>
 </section>
 
 <!-- What a colleague wrote on LinkedIn, word for word. -->
 {#if RECOMMENDATIONS.length}
   <section class="section container" id="recommendations" aria-labelledby="recs-title">
-    <div class="head">
-      <h2 id="recs-title">Recommendations</h2>
-      <a class="link head__side" href={RECOMMENDATIONS_URL} rel="noopener">See them on LinkedIn</a>
-    </div>
-    <div class="panels recs">
-      {#each RECOMMENDATIONS as rec}
-        <figure class="rec">
-          <blockquote class="rec__text">
-            <p>{curlApostrophes(rec.text)}</p>
-          </blockquote>
-          <figcaption class="rec__by">
-            <dl class="facts">
-              <dt>From</dt>
-              <dd class="person">{rec.name}</dd>
-              <dt>Role</dt>
-              <dd>{rec.headline}</dd>
-              <dt>Worked together</dt>
-              <dd>{rec.relation}</dd>
-              <dt>Written</dt>
-              <dd><time class="measured cool" datetime={rec.date}>{formatDate(rec.date)}</time></dd>
-            </dl>
-          </figcaption>
-        </figure>
-      {/each}
-    </div>
+    <Recommendations />
   </section>
 {/if}
 
@@ -141,7 +123,7 @@
   <div class="close">
     <h2 id="resume-title">Hiring, or just curious?</h2>
     <div class="close__side">
-      <p class="lead">My resume has the details: what I worked on, where, and with what.</p>
+      <p class="lead">Open to contract work or a full-time role. My resume has the details: what I worked on, where, and with what.</p>
       <div class="actions">
         <a class="btn btn--primary" href="{base}/resume">View resume</a>
         <a class="btn" href="mailto:admin@salman2301.com">Email me</a>
@@ -217,33 +199,6 @@
     margin-top: var(--space-3xl);
   }
 
-  /* A recommendation: the words at reading size on the left, who wrote them on the right. */
-  .rec {
-    display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    gap: var(--rule-hair);
-    margin: 0;
-    background: var(--color-rule);
-  }
-  .rec__text {
-    margin: 0;
-    padding: var(--space-2xl);
-    background: var(--color-paper-2);
-  }
-  .rec__text p {
-    max-width: 52ch;
-    font-size: var(--text-xl);
-    line-height: 1.45;
-    color: var(--color-ink);
-  }
-  .rec__by {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: var(--space-2xl) var(--space-xl);
-    background: var(--color-paper-2);
-  }
-
   .posts {
     grid-template-columns: repeat(var(--posts, 2), minmax(0, 1fr));
   }
@@ -284,16 +239,6 @@
     }
     .offer__body {
       padding: var(--space-lg);
-    }
-    .rec {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .rec__text,
-    .rec__by {
-      padding: var(--space-lg);
-    }
-    .rec__text p {
-      font-size: var(--text-lg);
     }
     .readings {
       margin-top: var(--space-2xl);
