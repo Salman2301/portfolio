@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { RECOMMENDATIONS, RECOMMENDATIONS_URL } from "$lib/content/recommendations";
+  import { RECOMMENDATIONS, SOURCE_URLS } from "$lib/content/recommendations";
   import { formatDate } from "$lib/blog/parse";
   import { curlApostrophes } from "$lib/format";
 
@@ -11,7 +11,7 @@
 {#if rec}
   <div class="head">
     <h2 id="recs-title">Recommendations</h2>
-    <a class="link head__side" href={RECOMMENDATIONS_URL} rel="noopener">See them on LinkedIn</a>
+    <a class="link head__side" href={SOURCE_URLS[rec.source]} rel="noopener">See them on {rec.source}</a>
   </div>
   <!-- One recommendation at a time; the controls appear once there is more than one. -->
   <div class="panels recs" role="group" aria-roledescription="slideshow" aria-label="Recommendations">
@@ -28,6 +28,8 @@
             <dd>{rec.headline}</dd>
             <dt>Worked together</dt>
             <dd>{rec.relation}</dd>
+            <dt>On</dt>
+            <dd>{rec.source}</dd>
             <dt>Written</dt>
             <dd><time class="measured cool" datetime={rec.date}>{formatDate(rec.date)}</time></dd>
           </dl>
