@@ -8,7 +8,7 @@
 
 <Seo
   title="Resume · Salman K.A.A, Full-Stack Engineer"
-  description="Salman's resume: Full-Stack Engineer at MontoCode, Infisical contributor, Senior Full-Stack Developer at Oktria, freelance lead developer since 2018."
+  description="Salman's resume: Full-Stack Engineer at Buildway AI, Infisical contributor, Senior Full-Stack Developer at Oktria, freelance lead developer since 2018."
 />
 
 <div class="container narrow">

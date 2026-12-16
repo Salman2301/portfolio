@@ -6,11 +6,11 @@ export const SITE = {
   fullName: "Salman K.A.A",
   title: "Salman · Full-stack engineer and author",
   description:
-    "Salman is a full-stack engineer who builds SaaS products and developer tools (vibeboard, CrossFitOS, hookflock) and wrote the e-book The Crab Inside You.",
+    "Salman is a full-stack engineer who builds SaaS products and developer tools (vibeboard, hookflock) and wrote the e-book The Crab Inside You.",
   email: "admin@salman2301.com",
   role: "Full-Stack Engineer",
-  company: "MontoCode",
-  companyLink: "https://montotech.com",
+  company: "Buildway AI",
+  companyLink: "https://buildway.ai",
   twitterHandle: "@salman2301",
   defaultImage: "/asset/og/site.jpg",
   social: {

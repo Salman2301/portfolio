@@ -1,10 +1,10 @@
-// Career timeline on the home page, matching the December 2026 resume.
+// Career timeline on the home page, matching the December 2028 resume.
 const data = [
   {
     timeline: "2024-now",
     title: "Full-Stack Engineer",
-    company: "MontoCode",
-    companyLink: "https://montotech.com",
+    company: "Buildway AI",
+    companyLink: "https://buildway.ai",
     exp: "2+ years",
     tags: ["Next.js", "Postgres", "React Native", "RevenueCat"],
   },

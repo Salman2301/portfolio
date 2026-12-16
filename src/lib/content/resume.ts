@@ -1,6 +1,6 @@
-// The resume as data, from Salman_Resume (9).pdf (December 2026).
+// The resume as data, from Salman_Resume (9).pdf (December 2028).
 
-export const RESUME_UPDATED = "2026-12-17";
+export const RESUME_UPDATED = "2028-12-17";
 export const RESUME_PDF = "/asset/pdf/Resume.pdf";
 
 export const SKILLS: { label: string; items: string[] }[] = [
@@ -42,13 +42,13 @@ export interface Job {
 export const EXPERIENCE: Job[] = [
   {
     title: "Full-Stack Engineer",
-    company: "MontoCode",
-    link: "https://montotech.com",
+    company: "Buildway AI",
+    link: "https://buildway.ai",
     start: "Aug 2024",
     end: "Present",
     points: [
-      "Taxado: SaaS talent platform with RBAC and firm impersonation, on Next.js and Postgres.",
-      "Bonsai (Bonsai Burnout): React Native app launched on the App Store, with RevenueCat.",
+      "Legal AI app for Alawyer.",
+      "Mental health app: React Native app launched on the App Store, with RevenueCat.",
       "TempoApp: WhatsApp-based timesheet tool with charts, calendar and Google sync.",
       "Led and worked with dev teams on quality, delivery and team balance.",
     ],

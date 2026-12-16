@@ -10,7 +10,7 @@
 
 <Seo
   title="Projects · Salman"
-  description="What Salman builds: vibeboard, CrossFitOS, hookflock, a terminal workspace, client work at MontoCode and open-source experiments."
+  description="What Salman builds: vibeboard, hookflock, a terminal workspace, client work at Buildway AI and open-source experiments."
 />
 
 <div class="container">
@@ -33,7 +33,7 @@
   </section>
 
   <section aria-labelledby="client">
-    <h2 id="client" class="section-title">Client work at MontoCode</h2>
+    <h2 id="client" class="section-title">Client work at Buildway AI</h2>
     <div class="grid-small">
       {#each client as project}
         <ProjectCard {project} />
