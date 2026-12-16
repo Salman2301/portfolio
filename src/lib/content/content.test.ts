@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BOOK, SNEAK_PEEK, chapterEntry, splitBlurb, wordCount } from "./book";
 import { PROJECTS, featuredProjects } from "./projects";
-import { RECOMMENDATIONS, RECOMMENDATIONS_URL } from "./recommendations";
+import { RECOMMENDATIONS, RECOMMENDATIONS_URL, SOURCE_URLS } from "./recommendations";
 import { EXPERIENCE } from "./resume";
 import { SKILL_GROUPS } from "../constant/tool";
 
@@ -118,8 +118,10 @@ describe("Wix apps", () => {
 });
 
 describe("recommendations", () => {
-  it("come from LinkedIn, with who wrote each one and when", () => {
+  it("come from LinkedIn or Fiverr, with who wrote each one and when", () => {
     expect(RECOMMENDATIONS_URL).toMatch(/^https:\/\/www\.linkedin\.com\/in\/asalman2301\//);
+    expect(SOURCE_URLS.Fiverr).toBe("https://www.fiverr.com/salman2301");
+    expect(RECOMMENDATIONS[0].source).toBe("LinkedIn");
     expect(RECOMMENDATIONS.length).toBeGreaterThan(0);
     for (const r of RECOMMENDATIONS) {
       expect(r.name.trim()).toBe(r.name);
