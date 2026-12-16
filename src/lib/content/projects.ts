@@ -39,7 +39,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     slug: "vibeboard",
-    name: "vibeboard",
+    name: "Vibeboard",
     tagline: "Every screen of your app on one board, tied to git.",
     description:
       "Runs your Playwright and Maestro e2e flows, lays every screenshot out as a board of user flows and ties each one to the exact git state it came from. A comment pinned on a screenshot becomes a coding-agent task in T3 Code. When the agent's turn ends, the flows run again and the result shows up as a try next to the screen, ready to compare and apply.",
@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
     ],
     image: "/asset/projects/vibeboard-board.jpg",
     imageSize: [1600, 1000],
-    imageAlt: "The vibeboard board: two user flows as lanes of screenshots, with pinned comments beside them",
+    imageAlt: "The Vibeboard board: two user flows as lanes of screenshots, with pinned comments beside them",
     featured: true,
     kind: "open-source",
   },
