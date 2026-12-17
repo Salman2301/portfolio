@@ -32,6 +32,13 @@
   const monthsAtPeak = atOnce.filter((n) => n === peak).length;
   const monthsOnTwoPlus = atOnce.filter((n) => n >= 2).length;
   const words = ["no", "one", "two", "three", "four", "five"];
+  // Full-time at Buildway AI since August 2024, counted to the day the site was built.
+  const JOINED = { year: 2024, month: 8 };
+  const now = new Date();
+  const monthsIn = (now.getUTCFullYear() - JOINED.year) * 12 + (now.getUTCMonth() + 1 - JOINED.month);
+  const years = Math.floor(monthsIn / 12);
+  const extra = monthsIn % 12;
+  const tenure = [years && `${years} yr${years === 1 ? "" : "s"}`, extra && `${extra} mo`].filter(Boolean).join(" ");
   // A tick at each January and July.
   const ticks = MONTHS.map((m, i) => ({ m, i })).filter(({ m }) => m.endsWith("-01") || m.endsWith("-07"));
   const tickLabel = (m: string) =>
@@ -46,9 +53,10 @@
   <figure class="card client__time">
     <figcaption class="card__head">
       <h3 class="card__title">Several products at once</h3>
+      <p class="card__lead">Full-time at <a class="link" href="https://buildway.ai" rel="noopener">Buildway AI</a> since August 2024, shipping client products side by side, often three at a time.</p>
       <dl class="stats">
+        <div><dt>Full-time at Buildway AI</dt><dd class="measured cool">{tenure}</dd></div>
         <div><dt>Commits in client products</dt><dd class="measured cool">{fmt(total)}</dd></div>
-        <div><dt>Products</dt><dd class="measured cool">{rows.length}</dd></div>
         <div><dt>Months on {words[peak]} at once</dt><dd class="measured cool">{monthsAtPeak}</dd></div>
         <div><dt>Months on two or more</dt><dd class="measured cool">{monthsOnTwoPlus}</dd></div>
       </dl>
@@ -138,10 +146,16 @@
     font-size: var(--text-xl);
     color: var(--color-ink);
   }
+  .card__lead {
+    margin-top: var(--space-2xs);
+    max-width: 60ch;
+    font-size: var(--text-md);
+    color: var(--color-ink-2);
+  }
   .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-md) var(--space-2xl);
+    gap: var(--space-md) var(--space-xl);
     margin: var(--space-md) 0 0;
   }
   .stats dt {
