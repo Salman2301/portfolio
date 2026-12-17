@@ -34,7 +34,7 @@
     </div>
     <div class="mast__legal">
       <p>© <span class="measured">{SITE.copyrightYear}</span> Salman</p>
-      <p>Built with SvelteKit and Tailwind CSS</p>
+      <p>Built with Opus 5.5 Medium</p>
     </div>
   </div>
 </footer>
