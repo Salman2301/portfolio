@@ -70,7 +70,7 @@
 
 <section class="container section" aria-labelledby="ach">
   <div class="head">
-    <h2 id="ach">Online achievements</h2>
+    <h2 id="ach">Achievements</h2>
   </div>
   <ul class="rows achievements" role="list">
     {#each ACHIEVEMENTS as a}
@@ -78,7 +78,7 @@
         <span class="achievements__where">{a.label}</span>
         <span class="achievements__what">{a.text}</span>
         {#if a.href}
-          <a class="link no-print" href={a.href} rel="noopener" aria-label="{a.label} profile">Profile</a>
+          <a class="link no-print" href={a.href} rel="noopener" aria-label="{a.label}: {a.linkLabel ?? 'profile'}">{a.linkLabel ?? "Profile"}</a>
         {/if}
       </li>
     {/each}
