@@ -74,8 +74,8 @@ export const CLIENT_WORK: ClientSeries[] = [
     }
   },
   {
-    "id": "tempo",
-    "label": "TempoApp",
+    "id": "timesheet",
+    "label": "Timesheet OCR app",
     "months": {
       "2024-08": 6,
       "2024-09": 5,

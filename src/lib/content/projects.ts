@@ -180,14 +180,14 @@ export const PROJECTS: Project[] = [
     kind: "experiment",
   },
   {
-    slug: "tempo",
-    name: "TempoApp",
-    tagline: "A WhatsApp-based timesheet tool.",
+    slug: "timesheet-ocr",
+    name: "Timesheet OCR with human review",
+    tagline: "Paper timesheets in over WhatsApp, read by AI, checked by a person.",
     description:
-      "Built at Buildway AI: teams log time over WhatsApp and see it in charts and a calendar, with Google Calendar sync.",
+      "Built at Buildway AI. Employees send a photo of a paper timesheet over WhatsApp. A smaller model checks whether the photo is tilted or upside down and straightens it, then a bigger model reads the table into data. That check alone improved the success rate by about 50%. Any row under 75% confidence goes to a person to review, and the hours show up as charts and a calendar, synced with Google Calendar. It was my first eval, built by hand.",
     year: "Buildway AI",
-    tags: ["Next.js", "WhatsApp API", "Google Calendar"],
-    links: [],
+    tags: ["Next.js", "WhatsApp API", "OpenAI", "OCR", "Evals", "Human in the loop"],
+    links: [{ label: "How I built the eval", href: "/blog/first-eval-by-hand" }],
     kind: "client",
   },
   {

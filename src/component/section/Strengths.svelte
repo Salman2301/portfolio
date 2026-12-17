@@ -17,7 +17,7 @@
     },
     {
       title: "Evals",
-      text: "I measure model output before I trust it. My first eval, built by hand, fixed an OCR flow at TempoApp.",
+      text: "I measure model output before I trust it. My first eval, built by hand, fixed OCR for timesheets sent over WhatsApp.",
       href: `${base}/blog/first-eval-by-hand`,
       cta: "How I built it",
     },
