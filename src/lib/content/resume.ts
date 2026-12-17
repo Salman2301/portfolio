@@ -25,7 +25,7 @@ export const EXPERIENCE: Job[] = [
     points: [
       "Legal AI app for Alawyer.",
       "Mental health app: React Native app launched on the App Store, with RevenueCat.",
-      "TempoApp: WhatsApp-based timesheet tool with charts, calendar and Google sync.",
+      "Timesheet OCR: paper timesheets sent over WhatsApp, read by AI with human review for low-confidence rows, shown as charts and a calendar with Google sync.",
       "Led and worked with dev teams on quality, delivery and team balance.",
     ],
     tags: ["Next.js", "Postgres", "React Native", "RevenueCat"],
