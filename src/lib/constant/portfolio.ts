@@ -29,10 +29,10 @@ const data = [
   },
   {
     logo: "codingame.svg",
-    title: "Codingame",
-    description: "Level 11",
+    title: "CodinGame",
+    description: "Certified Legend, coding speed",
     color: "242, 187, 19",
-    link: "https://www.codingame.com/profile/54e05ce96ccf32303fa020721b20f2419899473"
+    link: "https://www.codingame.com/certification/phMQj_ekJIbTHUO6hCEdDQ"
   }
 ]
 

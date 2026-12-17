@@ -75,14 +75,20 @@ export const EXPERIENCE: Job[] = [
   },
 ];
 
-export const ACHIEVEMENTS: { label: string; text: string; href?: string }[] = [
+export const ACHIEVEMENTS: { label: string; text: string; href?: string; linkLabel?: string }[] = [
+  {
+    label: "Google",
+    text: "Honorable Mention, Google Chrome Built-in AI Challenge 2025, for Helix AI, built with a team in two weeks (more than 1,300 submissions)",
+    href: "https://developer.chrome.com/blog/ai-challenge-winners-2025",
+    linkLabel: "Results",
+  },
+  {
+    label: "CodinGame",
+    text: "CodinGame Certification: Coding speed, Legend level (May 2023)",
+    href: "https://www.codingame.com/certification/phMQj_ekJIbTHUO6hCEdDQ",
+    linkLabel: "Certificate",
+  },
   { label: "Fiverr", text: "4.9/5 rating from clients", href: "https://www.fiverr.com/salman2301" },
   { label: "GitHub", text: "Open-source code and contributions", href: "https://github.com/salman2301" },
   { label: "Codewars", text: "523 honor for problem solving", href: "https://www.codewars.com/users/salman2301" },
-  {
-    label: "CodinGame",
-    text: "Coding Speed Legends in timed competitive coding",
-    href: "https://www.codingame.com/profile/54e05ce96ccf32303fa020721b20f2419899473",
-  },
-  { label: "Hackathon", text: "Google Chrome built-in AI hackathon: built Helix AI in two weeks with a team" },
 ];
