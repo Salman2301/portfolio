@@ -1,5 +1,5 @@
 ---
-title: "vibeboard: every screen of your app on one board"
+title: "Vibeboard: every screen of your app on one board"
 description: "Why I built Vibeboard, a board of every screen of an app captured by its e2e flows and tied to git, where a comment on a screenshot becomes a coding-agent task."
 date: 2026-12-17
 tags: [vibeboard, open source, e2e testing, coding agents]
@@ -19,6 +19,25 @@ from, and point at the thing that should change.
 That is [Vibeboard](https://github.com/Salman2301/vibeboard). It's open source under the Apache 2.0 license.
 
 ![The Vibeboard board: two flows as lanes, four screens, pinned comments and sticky notes](/asset/projects/vibeboard-board.jpg)
+
+## Why I built it
+
+I run several coding agents at once, and the tools around them kept getting in my way. Each of these is a problem
+I hit myself:
+
+- **Worktrees were eating my disk.** Every agent thread made a fresh git worktree with its own `node_modules`,
+  build caches and dev servers, and my 1 TB MacBook kept running out of space. Vibeboard keeps a few warm
+  checkouts per project, called stations, and reuses them across threads.
+- **Reviewing flows as a team.** The e2e flows lay every screen out on a whiteboard, so a team can walk through
+  each user flow together and leave comments and sticky notes right on the screens.
+- **Catching AI slop quickly.** A before-and-after comparison puts the new screen next to the old one, so an
+  unwanted change an agent slipped in is obvious at a glance.
+- **Simulators that don't sink the machine.** It runs one to three iOS simulators at most, so agents share CPU
+  and memory instead of starting one each until the laptop grinds to a halt.
+- **Works with the tools I already use.** It is tightly connected to [T3 Code](https://t3.codes), so I keep my
+  favourite agent tools, switch between model providers and move between tasks without losing context.
+- **Manual testing from anywhere.** Right-click anywhere on a screen to start its Maestro flow automatically,
+  then carry on testing by hand from that point.
 
 ## The idea
 
