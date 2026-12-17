@@ -5,6 +5,8 @@
 export interface ClientSeries {
   id: string;
   label: string;
+  /** The main tools in the product, read from its package.json files. */
+  tools: string[];
   /** Commits by month, keyed YYYY-MM. */
   months: Record<string, number>;
 }
@@ -16,6 +18,7 @@ export const CLIENT_WORK: ClientSeries[] = [
   {
     "id": "alawyer",
     "label": "Legal AI app for Alawyer",
+    "tools": ["Next.js", "Expo (React Native)", "tRPC", "Prisma", "Postgres", "Better Auth", "Stripe", "Vercel AI SDK", "AWS Bedrock", "Tailwind CSS"],
     "months": {
       "2025-12": 53,
       "2026-01": 77,
@@ -34,7 +37,8 @@ export const CLIENT_WORK: ClientSeries[] = [
   },
   {
     "id": "tax",
-    "label": "Tax hiring platform",
+    "label": "Hiring platform",
+    "tools": ["Next.js", "tRPC", "Prisma", "Supabase", "Stripe", "Mistral AI", "Tailwind CSS"],
     "months": {
       "2024-05": 2,
       "2024-11": 27,
@@ -56,6 +60,7 @@ export const CLIENT_WORK: ClientSeries[] = [
   {
     "id": "wellness",
     "label": "Wellness app",
+    "tools": ["Expo (React Native)", "Next.js", "tRPC", "Vercel AI SDK", "RevenueCat", "Tailwind CSS"],
     "months": {
       "2024-10": 24,
       "2024-11": 17,
@@ -76,6 +81,7 @@ export const CLIENT_WORK: ClientSeries[] = [
   {
     "id": "timesheet",
     "label": "Timesheet OCR app",
+    "tools": ["Next.js", "tRPC", "Prisma", "Supabase", "Vercel AI SDK with OpenAI", "Twilio for WhatsApp", "Tailwind CSS"],
     "months": {
       "2024-08": 6,
       "2024-09": 5,
