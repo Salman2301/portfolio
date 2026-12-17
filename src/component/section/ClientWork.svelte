@@ -66,7 +66,11 @@
       {#each rows as r}
         <div class="row">
           <p class="row__label">
-            <span class="row__name">{r.label}</span>
+            <button class="row__name row__name--tools" type="button" aria-describedby="tools-{r.id}">{r.label}</button>
+            <span class="tools" id="tools-{r.id}" role="tooltip">
+              <span class="tools__head">Built with</span>
+              {r.tools.join(", ")}
+            </span>
             <span class="row__count"><span class="measured">{fmt(r.total)}</span> commits</span>
           </p>
           <svg viewBox="0 0 {WIDTH} {H}" preserveAspectRatio="none" role="img" aria-label="{r.label}: {fmt(r.total)} commits">
@@ -191,6 +195,7 @@
     overflow: visible;
   }
   .row__label {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -200,6 +205,60 @@
     font-size: var(--text-sm);
     color: var(--color-ink);
     overflow-wrap: break-word;
+  }
+  .row__name--tools {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    text-align: left;
+    text-decoration: underline dotted var(--color-muted);
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+  /* The stack, shown while the name is hovered or focused. */
+  .tools {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + var(--space-2xs));
+    z-index: 2;
+    width: max-content;
+    max-width: 18rem;
+    padding: var(--space-sm) var(--space-md);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    border-radius: var(--radius-chip);
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity var(--dur-short) ease, transform var(--dur-short) ease, visibility 0s linear var(--dur-short);
+    pointer-events: none;
+  }
+  .tools__head {
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+  .row__name:hover + .tools,
+  .row__name:focus-visible + .tools,
+  .row__name:focus + .tools {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tools {
+      transform: none;
+      transition: none;
+    }
   }
   .row__count {
     font-size: var(--text-xs);
