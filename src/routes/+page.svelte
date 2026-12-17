@@ -9,6 +9,7 @@
   import ProjectCard from "../component/card/ProjectCard.svelte";
   import PostCard from "../component/card/PostCard.svelte";
   import Contributions from "../component/section/Contributions.svelte";
+  import ClientWork from "../component/section/ClientWork.svelte";
   import Recommendations from "../component/section/Recommendations.svelte";
   import type { PageData } from "./$types";
   import { featuredProjects } from "$lib/content/projects";
@@ -60,6 +61,9 @@
   </div>
   <div class="readings">
     <Contributions contributions={data.contributions} />
+  </div>
+  <div class="readings">
+    <ClientWork />
   </div>
 </section>
 
