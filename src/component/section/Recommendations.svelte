@@ -63,7 +63,6 @@
     </ul>
     {#if RECOMMENDATIONS.length > 1}
       <div class="recs__nav">
-        <p class="recs__hint">Swipe or scroll sideways for more</p>
         <div class="recs__controls">
           <button class="btn" type="button" on:click={() => go(-1)} aria-label="Previous recommendation">Previous</button>
           <p class="measured cool" aria-live="polite">{index + 1} of {RECOMMENDATIONS.length}</p>
@@ -127,13 +126,9 @@
   .recs__nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: var(--space-md);
     margin-top: var(--space-lg);
-  }
-  .recs__hint {
-    font-size: var(--text-sm);
-    color: var(--color-muted);
   }
   .recs__controls {
     display: flex;

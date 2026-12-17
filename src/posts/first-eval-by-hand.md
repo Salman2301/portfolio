@@ -3,6 +3,9 @@ title: "How I built my first eval by hand: fixing OCR on upside-down timesheets"
 description: "Our timesheet scanner kept failing on photos that were tilted or upside down. A small model to fix the rotation first, and a human review step for low-confidence rows, made it reliable. That was my first eval, before I knew the word."
 date: 2026-12-17
 tags: [ai, ocr, evals, tempoapp]
+image: /asset/blog/first-eval.jpg
+imageSize: [1600, 1000]
+imageAlt: "The pipeline: a timesheet photo, a small model checks the angle, the page is rotated and read, and each row is scored; rows at 75% confidence or more are saved, the rest go to a person"
 ---
 
 At TempoApp we were building a timesheet scanner. An employee takes a photo of a paper timesheet, the app reads

@@ -168,6 +168,7 @@ export const PROJECTS: Project[] = [
       { label: "Chrome Web Store", href: "https://chromewebstore.google.com/detail/helix-ai/bjgjagobelgbchmjkgeimeadpnbgldid" },
       { label: "Website", href: "https://helix-ai.ascodelabs.com" },
       { label: "Devpost", href: "https://googlechromeai2025.devpost.com/submissions/790380-helix-ai" },
+      { label: "Read the post", href: "/blog/helix-ai" },
     ],
     award: {
       label: "Honorable Mention, Google Chrome Built-in AI Challenge 2025",
@@ -235,7 +236,7 @@ export const PROJECTS: Project[] = [
     tags: ["Wix Studio", "Velo", "JavaScript"],
     links: [
       { label: "GitHub", href: "https://github.com/Salman2301/sharekart" },
-      { label: "Write-up", href: "/blog/sharekart" },
+      { label: "Write-up", href: "https://dev.to/salman2301/sharekart-4i48" },
     ],
     image: "/asset/blog/sharekart.jpg",
     imageSize: [2000, 1250],
