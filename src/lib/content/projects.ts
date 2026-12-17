@@ -187,7 +187,7 @@ export const PROJECTS: Project[] = [
       "Built at Buildway AI: teams log time over WhatsApp and see it in charts and a calendar, with Google Calendar sync.",
     year: "Buildway AI",
     tags: ["Next.js", "WhatsApp API", "Google Calendar"],
-    links: [{ label: "tempoapp.ai", href: "https://tempoapp.ai" }],
+    links: [],
     kind: "client",
   },
   {
