@@ -1,6 +1,6 @@
 ---
 title: "How Helix AI won an Honorable Mention in Google’s Chrome Built-in AI Challenge"
-description: "Four of us built Helix AI in two weeks: a Chrome extension that lets anyone chat with the page they are on, running on Chrome's on-device Gemini Nano. Out of more than 1,300 submissions, Google gave it an Honorable Mention."
+description: "Four of us built Helix AI in a two-week hackathon: a Chrome extension that lets anyone chat with the page they are on, running on Chrome's on-device Gemini Nano. Out of more than 1,300 submissions, Google gave it an Honorable Mention."
 date: 2026-12-17
 tags: [chrome extension, ai, gemini nano, hackathon]
 image: /asset/projects/helix-ai.jpg
@@ -8,7 +8,7 @@ imageSize: [1440, 900]
 imageAlt: "The Helix AI site: 'Chat with Any Website. Keep Your Privacy Intact.' inside a glowing ring, with an Install Extension button"
 ---
 
-In 2025 Google ran the [Chrome Built-in AI Challenge](https://googlechromeai2025.devpost.com/): build something
+In 2025 Google ran the [Chrome Built-in AI Challenge](https://googlechromeai2025.devpost.com/), a hackathon to build something
 with the AI models that now ship inside Chrome itself. Four of us had two weeks. We built
 [Helix AI](https://helix-ai.ascodelabs.com), and out of more than 1,300 submissions Google
 [gave it an Honorable Mention](https://developer.chrome.com/blog/ai-challenge-winners-2025).
