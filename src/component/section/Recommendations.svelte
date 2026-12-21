@@ -41,7 +41,9 @@
         <li class="panels recs__slide" aria-roledescription="slide" aria-label="{i + 1} of {RECOMMENDATIONS.length}">
           <figure class="rec">
             <blockquote class="rec__text">
-              <p>{curlApostrophes(r.text)}</p>
+              {#each r.text.split("\n\n") as para}
+                <p>{curlApostrophes(para)}</p>
+              {/each}
             </blockquote>
             <figcaption class="rec__by">
               <dl class="facts">
@@ -109,6 +111,9 @@
     margin: 0;
     padding: var(--space-2xl);
     background: var(--color-paper-2);
+  }
+  .rec__text p + p {
+    margin-top: 0.8em;
   }
   .rec__text p {
     max-width: 52ch;

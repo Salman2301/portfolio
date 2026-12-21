@@ -9,6 +9,7 @@ export interface Recommendation {
   relation: string;
   /** The day LinkedIn dates it, YYYY-MM-DD. */
   date: string;
+  /** Paragraphs are separated by a blank line (\n\n), as at the source. */
   text: string;
   /** Where it was written. */
   source: "LinkedIn" | "Fiverr";
@@ -22,6 +23,14 @@ export const SOURCE_URLS: Record<Recommendation["source"], string> = {
 };
 
 export const RECOMMENDATIONS: Recommendation[] = [
+  {
+    name: "Dev Dalia",
+    headline: "Founding Engineer | Building AI-powered products from zero to production",
+    relation: "Dev worked with Salman on the same team",
+    date: "2026-12-21",
+    text: "He's thoughtful, dependable and easy to work with. Over time he contributed to almost every part of the product, from billing and chat to file sharing and the mobile app, and he was always willing to pick up whatever the team needed.\n\nWhat I appreciated most was his patience. He took on a long list of security, payment fixes and long pending mobile app, work that often goes unnoticed, and saw it through with real care. He brought the same care to the small details that make a product nicer to use.\n\nI really enjoyed working with him and learned from the way he approaches problems. Any team would be happy to have him.",
+    source: "LinkedIn",
+  },
   {
     name: "Mohammed Bahumaish",
     headline: "ML Engineer | Voice AI",
