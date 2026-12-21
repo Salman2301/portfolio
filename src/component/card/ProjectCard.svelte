@@ -1,5 +1,6 @@
 <script lang="ts">
   import { base } from "$app/paths";
+  import { onMount } from "svelte";
   import { KIND_LABEL, type Project } from "$lib/content/projects";
 
   export let project: Project;
@@ -14,6 +15,13 @@
   export let eager = false;
   /** False when the same project shows twice on a page, so only one carries its anchor id. */
   export let anchor = true;
+
+  let clip: HTMLVideoElement | undefined;
+  // The clip plays only for people who have not asked for less motion; the picture under it is the poster.
+  onMount(() => {
+    if (!clip || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clip.play().catch(() => {});
+  });
 
   const href = (h: string) => (h.startsWith("/") ? `${base}${h}` : h);
   const external = (h: string) => !h.startsWith("/");
@@ -85,6 +93,19 @@
           height={imageHeight}
           loading={eager ? "eager" : "lazy"}
         />
+        {#if project.video}
+          <video
+            bind:this={clip}
+            class="project__clip"
+            src="{base}{project.video}"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+            data-keep
+          ></video>
+        {/if}
       </figure>
     {/if}
     <div class="project__body">
@@ -146,6 +167,16 @@
   }
   .project__shot {
     aspect-ratio: 16 / 10;
+  }
+  /* The clip sits over the picture and is cropped the same way. */
+  .project__clip {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: inherit;
   }
   .project__body {
     display: flex;
@@ -242,7 +273,8 @@
     border-bottom: var(--rule-hair) solid var(--color-rule);
   }
   /* When the row is taller than the picture, keep its left edge. */
-  .project--tile .project__shot > img {
+  .project--tile .project__shot > img,
+  .project--tile .project__clip {
     object-position: 0 50%;
   }
   .project--tile > .project__body:first-child {
@@ -260,7 +292,8 @@
     aspect-ratio: auto;
     border-right: var(--rule-hair) solid var(--color-rule);
   }
-  .project--lead .project__shot > img {
+  .project--lead .project__shot > img,
+  .project--lead .project__clip {
     object-position: 30% 50%;
   }
 
@@ -269,7 +302,8 @@
     aspect-ratio: 2 / 1;
     border-bottom: var(--rule-hair) solid var(--color-rule);
   }
-  .project--case .project__shot > img {
+  .project--case .project__shot > img,
+  .project--case .project__clip {
     object-position: 50% 0;
   }
   .project--case .project__body {
@@ -466,6 +500,9 @@
   @media (prefers-reduced-motion: reduce) {
     .app {
       transition: none;
+    }
+    .project__clip {
+      display: none;
     }
   }
 </style>

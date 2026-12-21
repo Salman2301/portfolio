@@ -362,7 +362,8 @@ main {
   background: none;
   font-size: inherit;
 }
-.prose img {
+.prose img,
+.prose video {
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-card);

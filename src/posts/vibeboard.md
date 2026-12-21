@@ -5,7 +5,7 @@ date: 2026-12-17
 tags: [vibeboard, open source, e2e testing, coding agents]
 image: /asset/projects/vibeboard-board.jpg
 imageSize: [1600, 1000]
-imageAlt: "The Vibeboard board: two user flows as lanes of screenshots, with pinned comments beside them"
+imageAlt: "The Vibeboard board of ProShop, an e-commerce app: its home and product pages as screenshots in user-flow lanes"
 ---
 
 Every app is really a collection of screens. But the screens you picture in your head drift away from the ones
@@ -18,7 +18,9 @@ from, and point at the thing that should change.
 
 That is [Vibeboard](https://github.com/Salman2301/vibeboard). It's open source under the Apache 2.0 license.
 
-![The Vibeboard board: two flows as lanes, four screens, pinned comments and sticky notes](/asset/projects/vibeboard-board.jpg)
+<video src="/asset/projects/vibeboard-walkthrough.mp4" poster="/asset/projects/vibeboard-walkthrough.jpg" controls muted playsinline preload="metadata" width="1280" height="800" aria-label="A walkthrough of Vibeboard on real open-source apps: the home page, ProShop's board, a screen and its steps, the hackathon-starter board, a try built by Claude, the design canvas and the stations"></video>
+
+A minute of Vibeboard on real open-source apps, running on my Mac mini.
 
 ## Why I built it
 
@@ -60,15 +62,26 @@ flows and the dev servers the flows need. `vibeboard init` finds the apps and fl
 config; nothing is written until you confirm it. Each flow becomes a lane on the board, and each screenshot a
 card in it. Arrows show the step that led from one screen to the next.
 
+![The board of hackathon-starter: its AI chat and examples pages, captured by flows a coding agent wrote](/asset/blog/vibeboard-board-hackathon.jpg)
+
 **Versions.** When the code changes, the screens it touches are captured again, and each screen keeps every
 version it ever had. You can compare any two side by side, with a swipe, as an onion skin or as a pixel diff that
 shows how much changed. Screens that changed when no task asked for it are flagged as unexpected.
+
+![One screen of ProShop with the steps its flow took to get there, and a try waiting for review](/asset/blog/vibeboard-screen-viewer.jpg)
 
 **Comments become tries.** Press C, click the spot that should change and say what you want. Vibeboard forks a T3
 Code thread from that exact git state. When the agent's turn ends, its flows run again and the new screenshots
 appear as a *try* next to the old screen. Compare the tries, apply the one you like, and Vibeboard lands it on the
 branch the screenshot came from. It never touches your index, working tree or branches unless you ask: its own git
 writes are plumbing and fast-forward-only merges.
+
+![A try: the screens Claude built, next to its thread explaining what it changed and how it checked it](/asset/blog/vibeboard-try.jpg)
+
+**Design first.** The canvas is a design page. Draw a screen or ask the AI for one, then Build turns it into real
+code, and each frame shows when its try is ready.
+
+![The design canvas with three frames, Today, Habit detail and an empty state, each marked Try ready](/asset/blog/vibeboard-design-canvas.jpg)
 
 **Stations.** A thread doesn't get a fresh worktree each time. It works in one of the project's stations: a few
 checkouts Vibeboard keeps warm, with `node_modules`, build caches and dev servers still there from the last thread.
