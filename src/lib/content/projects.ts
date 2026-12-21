@@ -28,6 +28,8 @@ export interface Project {
   imageSize?: [number, number];
   /** What the picture shows, for people who cannot see it. */
   imageAlt?: string;
+  /** A short muted clip that plays over the picture on loop; the picture stays as its poster. */
+  video?: string;
   /** A prize or mention the project won, as the organiser names it. */
   award?: { label: string; href: string };
   /** A family of apps, shown in place of a picture. */
@@ -51,7 +53,8 @@ export const PROJECTS: Project[] = [
     ],
     image: "/asset/projects/vibeboard-board.jpg",
     imageSize: [1600, 1000],
-    imageAlt: "The Vibeboard board: two user flows as lanes of screenshots, with pinned comments beside them",
+    imageAlt: "The Vibeboard board of ProShop, an e-commerce app: its home and product pages as screenshots in user-flow lanes, each with a try from a coding agent",
+    video: "/asset/projects/vibeboard-loop.mp4",
     featured: true,
     kind: "open-source",
   },
