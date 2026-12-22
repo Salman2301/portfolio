@@ -48,6 +48,7 @@
 <section class="container section--s" aria-labelledby="now">
   <div class="head">
     <h2 id="now">Building now</h2>
+    <p class="lead head__lead">Vibeboard, every screen of your app on one board, plus nine Wix apps and a terminal workspace.</p>
   </div>
   <div class="panels work">
     {#if lead}
