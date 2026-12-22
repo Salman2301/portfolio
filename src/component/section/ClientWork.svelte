@@ -47,6 +47,20 @@
     new Date(`${m}-01T00:00:00Z`).toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" });
   const areaMax = Math.max(...PRODUCT_AREAS.map((a) => a.commits));
   const fmt = (n: number) => n.toLocaleString("en");
+  // The same areas as a spider chart: one spoke per area, clockwise from the top, scaled to the busiest one.
+  const RADAR = { cx: 150, cy: 132, r: 86 };
+  const spoke = (i: number, f: number) => {
+    const angle = (i / PRODUCT_AREAS.length) * 2 * Math.PI - Math.PI / 2;
+    return { x: RADAR.cx + Math.cos(angle) * RADAR.r * f, y: RADAR.cy + Math.sin(angle) * RADAR.r * f, cos: Math.cos(angle), sin: Math.sin(angle) };
+  };
+  const ring = (f: number) => PRODUCT_AREAS.map((_, i) => spoke(i, f)).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const radarPoints = PRODUCT_AREAS.map((a, i) => ({ ...a, ...spoke(i, a.commits / areaMax) }));
+  const radarShape = radarPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const radarLabels = PRODUCT_AREAS.map((a, i) => {
+    const p = spoke(i, 1.16);
+    const anchor = Math.abs(p.cos) < 0.2 ? "middle" : p.cos > 0 ? "start" : "end";
+    return { area: a.area, x: p.x, y: p.y + (p.sin > 0.2 ? 8 : p.sin < -0.2 ? -2 : 4), anchor };
+  });
 </script>
 
 <div class="client">
@@ -125,6 +139,22 @@
         </li>
       {/each}
     </ul>
+    <svg class="radar" viewBox="0 0 300 264" role="img" aria-label="Spider chart of the same product areas: chat leads, then mobile and security">
+      {#each [0.25, 0.5, 0.75, 1] as f}
+        <polygon points={ring(f)} class="radar__ring" class:radar__ring--outer={f === 1} />
+      {/each}
+      {#each radarPoints as _, i}
+        {@const end = spoke(i, 1)}
+        <line x1={RADAR.cx} y1={RADAR.cy} x2={end.x} y2={end.y} class="radar__spoke" />
+      {/each}
+      <polygon points={radarShape} class="radar__shape" />
+      {#each radarPoints as p}
+        <circle cx={p.x} cy={p.y} r="3" class="radar__dot"><title>{p.area}: {p.commits} commits</title></circle>
+      {/each}
+      {#each radarLabels as l}
+        <text x={l.x} y={l.y} text-anchor={l.anchor} class="radar__label">{l.area}</text>
+      {/each}
+    </svg>
   </figure>
 </div>
 
@@ -292,6 +322,41 @@
   .row__tick {
     font-family: var(--font-body);
     font-size: 10px;
+    fill: var(--color-muted);
+  }
+  .client__areas {
+    display: flex;
+    flex-direction: column;
+  }
+  .radar {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    margin: auto auto 0;
+    padding-top: var(--space-lg);
+    overflow: visible;
+  }
+  .radar__ring,
+  .radar__spoke {
+    fill: none;
+    stroke: var(--color-rule);
+    stroke-width: 1;
+  }
+  .radar__ring--outer {
+    stroke: var(--color-rule-2);
+  }
+  .radar__shape {
+    fill: color-mix(in oklab, var(--color-cool) 22%, transparent);
+    stroke: var(--color-cool);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .radar__dot {
+    fill: var(--color-cool);
+  }
+  .radar__label {
+    font-family: var(--font-body);
+    font-size: 11px;
     fill: var(--color-muted);
   }
   .areas {
