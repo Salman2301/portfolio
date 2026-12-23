@@ -87,6 +87,12 @@ code, and each frame shows when its try is ready.
 checkouts Vibeboard keeps warm, with `node_modules`, build caches and dev servers still there from the last thread.
 That is what keeps a try fast.
 
+**Right-click a screen.** The menu holds what you can do with that screen: open its URL in your own browser, copy
+its route or image, share it as a guest link, leave a comment on that spot, look through its component tree or
+capture it again. When a flow reaches the screen, you can open it in a test browser too.
+
+![The right-click menu on this site's own "Post not found" screen, with its actions to open, share, comment on and recapture it](/asset/blog/vibeboard-right-click.jpg)
+
 **Guests.** A guest link shares a board through a tunnel (zrok, cloudflared or Tailscale Funnel). Teammates can
 view or comment, and nothing they write reaches an agent until you approve it.
 
