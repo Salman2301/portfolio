@@ -14,7 +14,7 @@ export function personSchema() {
     jobTitle: SITE.role,
     worksFor: { "@type": "Organization", name: SITE.company, url: SITE.companyLink },
     sameAs: [SITE.social.github, SITE.social.linkedin, SITE.social.twitter, SITE.social.devto, SITE.social.terminal],
-    knowsAbout: ["TypeScript", "Svelte", "React", "Next.js", "Node.js", "PostgreSQL", "End-to-end testing", "MCP"],
+    knowsAbout: ["TypeScript", "Svelte", "React", "Next.js", "Node.js", "PostgreSQL", "End-to-end testing", "MCP", "AI agents", "LLM evals"],
   };
 }
 

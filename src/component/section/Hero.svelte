@@ -42,7 +42,7 @@
     <div class="hero__foot">
       <div class="hero__words">
         <p class="lead">I build agentic tools: MCP servers, coding-agent workflows and evals.</p>
-        <p class="hero__open">Open to a senior engineer role, full-time or contract</p>
+        <p class="hero__open">Open to an <u>AI forward deployed engineer</u> role, full-time or contract</p>
       </div>
       <div class="actions">
         <a class="btn btn--primary" href="{base}/projects">See my projects</a>
@@ -131,11 +131,12 @@
   }
   /* Availability: the one live state on the page. */
   .hero__open {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
     font-weight: 500;
     color: var(--color-ok);
+  }
+  .hero__open u {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
   .hero__foot .lead {
     max-width: 34ch;
