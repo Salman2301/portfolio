@@ -10,7 +10,7 @@
     <div class="mast__cols">
       <div class="mast__hello">
         <p class="label">Say hello</p>
-        <p class="mast__text">Open to a senior software engineer role, full-time or contract, and always happy to talk about agentic tools.</p>
+        <p class="mast__text">Open to an AI forward deployed engineer role, full-time or contract, and always happy to talk about agentic tools.</p>
         <Follow />
       </div>
       <nav aria-label="Footer">

@@ -132,7 +132,7 @@
   <div class="close">
     <h2 id="resume-title">Hiring, or just curious?</h2>
     <div class="close__side">
-      <p class="lead">I’m looking for a senior software engineer role on a team building agentic tools, full-time or contract. My resume has the details.</p>
+      <p class="lead">I’m looking for an AI forward deployed engineer role, putting agentic tools to work with a team and its customers, full-time or contract. My resume has the details.</p>
       <div class="actions">
         <a class="btn btn--primary" href="{base}/resume">View resume</a>
         <a class="btn" href="mailto:admin@salman2301.com">Email me</a>
